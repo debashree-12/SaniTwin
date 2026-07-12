@@ -22,7 +22,6 @@ import joblib
 import numpy as np
 from flask import render_template
 from flask import send_file
-
 from werkzeug.utils import secure_filename
 from researcher.upload_file import allowed_file
 from config import UPLOAD_FOLDER
@@ -30,7 +29,7 @@ from researcher.dataset_preview import preview_dataset
 from preprocessing.clean_dataset import clean_dataset
 from preprocessing.feature_engineering import feature_engineering
 from models.dbscan_model import run_dbscan
-from flask import send_file
+
 # ==========================================================
 # BAYESIAN NETWORK DASHBOARD
 # ==========================================================
@@ -53,7 +52,6 @@ from authentication.login import login_user
 # BN + SYSTEM DYNAMICS DASHBOARD
 # ==========================================================
 from utils import load_bn_sd_dashboard
-import pandas as pd
 import os
 
 from config import (
@@ -258,8 +256,7 @@ def panchayat_dashboard():
     if session["role"] != "Panchayat":
         return "Access Denied"
 
-    import os
-    import pandas as pd
+    
 
     try:
 
@@ -649,7 +646,7 @@ def about():
 # DATASET UPLOAD
 # ==========================================================
 
-from werkzeug.utils import secure_filename
+
 import os
 
 @app.route("/upload_dataset", methods=["GET", "POST"])
@@ -1844,11 +1841,6 @@ def contact():
 # ==========================================================
 
 if __name__ == "__main__":
-
-    app.run(
-
-        debug=True
-
-    )
+    app.run(host="0.0.0.0", port=5000, debug=True)
     
     
