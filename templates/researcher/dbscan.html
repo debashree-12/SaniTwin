@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+
+DBSCAN Spatial Clustering Dashboard
+
+</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+
+background:#eef3f8;
+
+font-family:'Segoe UI',sans-serif;
+
+}
+
+.content{
+
+padding:35px;
+
+}
+
+/* ============================== */
+
+.dashboard-title{
+
+font-size:42px;
+
+font-weight:bold;
+
+color:#0B5A94;
+
+margin-bottom:30px;
+
+}
+
+/* ============================== */
+
+.cards{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+
+gap:25px;
+
+margin-bottom:40px;
+
+}
+
+.card{
+
+background:white;
+
+border-radius:18px;
+
+padding:25px;
+
+text-align:center;
+
+box-shadow:0px 10px 25px rgba(0,0,0,.15);
+
+transition:.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+}
+
+.card i{
+
+font-size:42px;
+
+color:#0B5A94;
+
+margin-bottom:15px;
+
+}
+
+.card h2{
+
+font-size:22px;
+
+color:#444;
+
+margin-bottom:10px;
+
+}
+
+.card h1{
+
+font-size:50px;
+
+color:#0B5A94;
+
+font-weight:bold;
+
+}
+
+/* ============================== */
+
+.section{
+
+background:white;
+
+padding:30px;
+
+border-radius:20px;
+
+margin-top:35px;
+
+box-shadow:0px 8px 25px rgba(0,0,0,.15);
+
+}
+
+.section h2{
+
+color:#0B5A94;
+
+font-size:34px;
+
+margin-bottom:20px;
+
+}
+
+.section p{
+
+font-size:18px;
+
+line-height:30px;
+
+text-align:justify;
+
+color:#444;
+
+}
+
+.graph{
+
+width:100%;
+
+border-radius:15px;
+
+box-shadow:0px 5px 15px rgba(0,0,0,.15);
+
+}
+
+iframe{
+
+width:100%;
+
+height:650px;
+
+border:none;
+
+border-radius:15px;
+
+}
+
+.metric-box{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+gap:20px;
+
+margin-top:20px;
+
+}
+
+.metric{
+
+background:#f6fbff;
+
+border-left:8px solid #0B5A94;
+
+padding:20px;
+
+border-radius:12px;
+
+text-align:center;
+
+}
+
+.metric h3{
+
+color:#555;
+
+margin-bottom:8px;
+
+}
+
+.metric h1{
+
+color:#0B5A94;
+
+font-size:38px;
+
+}
+
+.report{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:25px;
+
+}
+
+.report-card{
+
+background:#f9fbff;
+
+padding:20px;
+
+border-radius:15px;
+
+border-left:8px solid #0B5A94;
+
+}
+
+.report-card h3{
+
+color:#0B5A94;
+
+margin-bottom:12px;
+
+}
+
+.report-card p{
+
+font-size:18px;
+
+line-height:28px;
+
+}
+
+.download-btn{
+
+display:inline-block;
+
+padding:16px 35px;
+
+background:#0B5A94;
+
+color:white;
+
+text-decoration:none;
+
+font-size:20px;
+
+border-radius:10px;
+
+transition:.3s;
+
+}
+
+.download-btn:hover{
+
+background:#06395e;
+
+}
+
+ul{
+
+line-height:34px;
+
+font-size:18px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+{% include "researcher/sidebar.html" %}
+
+<div class="main">
+
+{% include "researcher/navbar.html" %}
+
+<div class="content">
+
+<h1 class="dashboard-title">
+
+<i class="fa-solid fa-location-dot"></i>
+
+DBSCAN Spatial Clustering Dashboard
+
+</h1>
+
+<!-- ================================================= -->
+
+<!-- SUMMARY CARDS -->
+
+<!-- ================================================= -->
+
+<div class="cards">
+
+<div class="card">
+
+<i class="fa-solid fa-house"></i>
+
+<h2>Total Households</h2>
+
+<h1>{{data.total}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-layer-group"></i>
+
+<h2>Total Clusters</h2>
+
+<h1>{{data.clusters}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-circle-exclamation"></i>
+
+<h2>Noise Points</h2>
+
+<h1>{{data.noise}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-percent"></i>
+
+<h2>Noise Percentage</h2>
+
+<h1>{{data.noise_percent}}%</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-chart-line"></i>
+
+<h2>Silhouette Score</h2>
+
+<h1>{{data.silhouette}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-triangle-exclamation"></i>
+
+<h2>High Risk</h2>
+
+<h1>{{data.high_risk}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-droplet"></i>
+
+<h2>Medium Risk</h2>
+
+<h1>{{data.medium_risk}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-shield-heart"></i>
+
+<h2>Low Risk</h2>
+
+<h1>{{data.low_risk}}</h1>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-chart-simple"></i>
+
+<h2>Average Risk</h2>
+
+<h1>{{data.avg_risk}}</h1>
+
+</div>
+
+</div>
+<!-- ===================================================== -->
+<!-- SECTION : K DISTANCE GRAPH -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.2 : K-Distance Plot for Optimal ε Selection</h2>
+
+        <p>
+            The K-Distance graph is generated using the 5th nearest neighbour
+            distance. The elbow point represents the most suitable epsilon
+            parameter for DBSCAN clustering.
+        </p>
+
+    </div>
+
+    <div class="graph-container">
+
+        <img
+            src="{{ url_for('static', filename=data.graph) }}"
+            class="graph-image">
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SECTION : MIN SAMPLE OPTIMIZATION -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.3 : Min Samples Optimization</h2>
+
+        <p>
+            Various MinPts values were evaluated using Silhouette Score and
+            Noise Percentage. The optimal value selected was:
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Optimal ε</h3>
+
+            <div class="card-value">
+                60 meters
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Optimal MinPts</h3>
+
+            <div class="card-value">
+                5
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Distance Metric</h3>
+
+            <div class="card-value">
+                Haversine
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Algorithm</h3>
+
+            <div class="card-value">
+                Ball Tree
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SECTION : DBSCAN CLUSTERING RESULT -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.4 : DBSCAN Clustering Results</h2>
+
+        <p>
+            Density Based Spatial Clustering identifies sanitation hotspot
+            regions by grouping geographically dense households while
+            isolating sparse households as noise.
+        </p>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Total Households</h3>
+
+            <div class="card-value">
+
+                {{ data.total }}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Clusters Found</h3>
+
+            <div class="card-value">
+
+                {{ data.clusters }}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Noise Points</h3>
+
+            <div class="card-value">
+
+                {{ data.noise }}
+
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Noise Ratio</h3>
+
+            <div class="card-value">
+
+                {{ data.noise_percent }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SECTION : DBSCAN EVALUATION -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.5 : DBSCAN Evaluation Metrics</h2>
+
+        <p>
+            Clustering performance was evaluated using Silhouette Score,
+            Noise Percentage and Cluster Quality.
+        </p>
+
+    </div>
+
+    <table class="table summary-table">
+
+        <tr>
+
+            <th>Evaluation Metric</th>
+
+            <th>Result</th>
+
+        </tr>
+
+        <tr>
+
+            <td>Silhouette Score</td>
+
+            <td>
+
+                {{ data.silhouette }}
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Total Clusters</td>
+
+            <td>
+
+                {{ data.clusters }}
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Noise Percentage</td>
+
+            <td>
+
+                {{ data.noise_percent }}%
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Cluster Quality</td>
+
+            <td>
+
+                Weak Clustering Structure
+
+            </td>
+
+        </tr>
+
+        <tr>
+
+            <td>Noise Quality</td>
+
+            <td>
+
+                Moderate Noise
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- SECTION : GIS HOTSPOT MAP -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.6 : GIS Visualization (DBSCAN Hotspot Map)</h2>
+
+        <p>
+
+            Interactive GIS visualization showing sanitation hotspot
+            clusters generated using DBSCAN.
+
+            Different colours represent different hotspot clusters while
+            black markers indicate isolated households.
+
+        </p>
+
+    </div>
+
+    <iframe
+
+        src="{{ url_for('static', filename=data.map) }}"
+
+        class="map-frame">
+
+    </iframe>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- SECTION : FINAL REPORT -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Step 3.8 : Final DBSCAN Report</h2>
+
+        <p>
+
+            The following report summarizes the overall clustering
+            performance obtained after executing the Density Based
+            Spatial Clustering Algorithm.
+
+        </p>
+
+    </div>
+
+    <table class="table summary-table">
+
+        <tr>
+            <th>Parameter</th>
+            <th>Result</th>
+        </tr>
+
+        <tr>
+            <td>Total Households</td>
+            <td>{{ data.total }}</td>
+        </tr>
+
+        <tr>
+            <td>Total Clusters Identified</td>
+            <td>{{ data.clusters }}</td>
+        </tr>
+
+        <tr>
+            <td>Noise Households</td>
+            <td>{{ data.noise }}</td>
+        </tr>
+
+        <tr>
+            <td>Noise Percentage</td>
+            <td>{{ data.noise_percent }}%</td>
+        </tr>
+
+        <tr>
+            <td>Silhouette Score</td>
+            <td>{{ data.silhouette }}</td>
+        </tr>
+
+        <tr>
+            <td>Distance Metric</td>
+            <td>Haversine Distance</td>
+        </tr>
+
+        <tr>
+            <td>Neighbour Search</td>
+            <td>Ball Tree Algorithm</td>
+        </tr>
+
+        <tr>
+            <td>Optimal ε</td>
+            <td>60 meters</td>
+        </tr>
+
+        <tr>
+            <td>Optimal Min Samples</td>
+            <td>5</td>
+        </tr>
+
+    </table>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- TECHNICAL INTERPRETATION -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Research Interpretation</h2>
+
+    </div>
+
+    <div class="interpretation-box">
+
+        <ul>
+
+            <li>
+                DBSCAN successfully identified dense sanitation
+                hotspot regions without requiring predefined
+                cluster numbers.
+            </li>
+
+            <li>
+                Households located within dense geographical
+                neighbourhoods were grouped into common clusters.
+            </li>
+
+            <li>
+                Sparse households were automatically labelled as
+                Noise Points.
+            </li>
+
+            <li>
+                Higher RiskScore clusters represent villages
+                requiring immediate sanitation intervention.
+            </li>
+
+            <li>
+                Cluster information will be utilized in the
+                Bayesian Network for behavioural inference.
+            </li>
+
+            <li>
+                Cluster outputs will also initialize the Digital
+                Twin and System Dynamics simulation modules.
+            </li>
+
+            <li>
+                GIS hotspot visualization enables policymakers to
+                identify priority sanitation zones.
+            </li>
+
+            <li>
+                DBSCAN provides better spatial clustering than
+                centroid-based approaches because it naturally
+                handles irregularly shaped clusters.
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- RESEARCH CONTRIBUTION -->
+<!-- ===================================================== -->
+
+<div class="section">
+
+    <div class="section-header">
+
+        <h2>Research Contribution</h2>
+
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>Spatial Analysis</h3>
+
+            <p>
+
+                Automatic hotspot identification using GPS
+                coordinates.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Behaviour Analysis</h3>
+
+            <p>
+
+                RiskScore integrated with sanitation behaviour.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Decision Support</h3>
+
+            <p>
+
+                Cluster outputs support village-level planning.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Digital Twin Ready</h3>
+
+            <p>
+
+                Cluster IDs become Digital Twin entities.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- DOWNLOAD REPORT -->
+<!-- ===================================================== -->
+
+<div class="section download-section">
+
+    <h2>
+
+        Download DBSCAN Results
+
+    </h2>
+
+    <p>
+
+        Download the clustered sanitation dataset generated after
+        Phase 3 DBSCAN analysis.
+
+    </p>
+
+    <a
+
+        href="/uploads/dbscan_output.csv"
+
+        class="download-btn"
+
+        download>
+
+        ⬇ Download Clustered Dataset (.csv)
+
+    </a>
+
+</div>
+
+
+
+<!-- ===================================================== -->
+<!-- FOOTER -->
+<!-- ===================================================== -->
+
+<div class="section footer-section">
+
+    <h3>
+
+        Phase 3 Completed Successfully
+
+    </h3>
+
+    <p>
+
+        DBSCAN Spatial Clustering has successfully generated
+        sanitation hotspot regions, GIS visualization,
+        evaluation metrics and clustering reports.
+
+        These outputs will be used as inputs for:
+
+    </p>
+
+    <ol>
+
+        <li>Bayesian Network (Phase 4)</li>
+
+        <li>Digital Twin (Phase 5)</li>
+
+        <li>System Dynamics (Phase 6)</li>
+
+        <li>Decision Support System (Phase 7)</li>
+
+    </ol>
+
+</div>

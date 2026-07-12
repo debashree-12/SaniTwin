@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Bayesian Network Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='css/dashboard.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bayesian Network Dashboard</h1>
+
+<div class="card">
+
+<h3>Bayesian Network Structure</h3>
+
+<img src="{{ url_for('static',filename='graphs/bn_structure.png') }}">
+
+</div>
+
+<div class="card">
+
+<h3>Scenario Analysis</h3>
+
+<img src="{{ url_for('static',filename='graphs/scenario_analysis.png') }}">
+
+</div>
+
+<div class="card">
+
+<h3>Model Evaluation</h3>
+
+<img src="{{ url_for('static',filename='graphs/model_accuracy.png') }}">
+
+</div>
+
+<div class="card">
+
+<h3>Decision Support</h3>
+
+<p>
+
+High Risk Households :
+{{ high }}
+
+</p>
+
+<p>
+
+Average Risk Score :
+{{ risk }}
+
+</p>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

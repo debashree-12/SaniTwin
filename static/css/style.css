@@ -1,0 +1,351 @@
+/* ==========================================================
+   BN + SYSTEM DYNAMICS DASHBOARD
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef3f8;
+    color:#2c3e50;
+}
+
+/* ==========================================================
+   NAVBAR
+========================================================== */
+
+.navbar{
+    background:#ffffff;
+    border-radius:15px;
+    padding:15px 25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+    margin-bottom:25px;
+}
+
+.navbar h3{
+    font-size:28px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+/* ==========================================================
+   SIDEBAR
+========================================================== */
+
+.sidebar{
+    background:linear-gradient(180deg,#0b2b5b,#07182f);
+    min-height:100vh;
+}
+
+.sidebar h4{
+    color:#fff;
+    font-weight:700;
+}
+
+.sidebar .nav-link{
+    color:#dfe8f3;
+    padding:14px 20px;
+    transition:.3s;
+}
+
+.sidebar .nav-link i{
+    width:25px;
+}
+
+.sidebar .nav-link:hover{
+    background:#0d6efd;
+    color:#fff;
+    padding-left:30px;
+}
+
+.sidebar .nav-link.active{
+    background:#0d6efd;
+    color:#fff;
+    border-left:5px solid #fff;
+}
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.card{
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card-header{
+    font-size:18px;
+    font-weight:600;
+}
+
+.card-body{
+    background:#fff;
+}
+
+/* ==========================================================
+   KPI CARDS
+========================================================== */
+
+.kpi-card{
+    text-align:center;
+    cursor:pointer;
+}
+
+.kpi-card i{
+    font-size:38px;
+    margin-bottom:15px;
+    transition:.3s;
+}
+
+.kpi-card:hover i{
+    transform:scale(1.15);
+}
+
+.kpi-card h3{
+    font-size:32px;
+    font-weight:700;
+    color:#0d6efd;
+}
+
+.kpi-card p{
+    font-size:15px;
+    font-weight:500;
+}
+
+/* ==========================================================
+   TITLES
+========================================================== */
+
+h2{
+    font-weight:700;
+}
+
+h5{
+    font-weight:600;
+}
+
+/* ==========================================================
+   IMAGES
+========================================================== */
+
+.card img{
+    border-radius:12px;
+    transition:.3s;
+}
+
+.card img:hover{
+    transform:scale(1.02);
+}
+
+/* ==========================================================
+   CHARTS
+========================================================== */
+
+.chart-card{
+    min-height:420px;
+}
+
+.chart-container{
+    position:relative;
+    width:100%;
+    height:320px;
+}
+
+canvas{
+    width:100%!important;
+    height:320px!important;
+}
+
+/* ==========================================================
+   TABLES
+========================================================== */
+
+.table{
+    width:100%;
+    margin-bottom:0;
+}
+
+.table thead{
+    background:#0d6efd;
+    color:white;
+}
+
+.table td,
+.table th{
+    vertical-align:middle;
+}
+
+.table tbody tr:hover{
+    background:#f3f8ff;
+}
+
+/* ==========================================================
+   BADGES
+========================================================== */
+
+.badge{
+    border-radius:30px;
+    padding:8px 16px;
+    font-size:14px;
+}
+
+/* ==========================================================
+   COLORS
+========================================================== */
+
+.bg-primary{
+    background:#0d6efd!important;
+}
+
+.bg-success{
+    background:#198754!important;
+}
+
+.bg-danger{
+    background:#dc3545!important;
+}
+
+.bg-warning{
+    background:#ffc107!important;
+    color:#000!important;
+}
+
+.bg-info{
+    background:#0dcaf0!important;
+}
+
+.bg-dark{
+    background:#1f2937!important;
+}
+
+/* ==========================================================
+   ALERTS
+========================================================== */
+
+.alert{
+    border:none;
+    border-radius:12px;
+}
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.btn{
+    border-radius:10px;
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-track{
+    background:#dce5ee;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#0d6efd;
+    border-radius:10px;
+}
+
+/* ==========================================================
+   ANIMATION
+========================================================== */
+
+.card{
+    animation:fadeUp .7s ease;
+}
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer{
+    text-align:center;
+    color:#888;
+    margin-top:40px;
+    padding:20px;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+    min-height:auto;
+}
+
+.navbar h3{
+    font-size:22px;
+}
+
+.kpi-card{
+    margin-bottom:20px;
+}
+
+}
+
+@media(max-width:768px){
+
+canvas{
+    height:260px!important;
+}
+
+.chart-card{
+    min-height:auto;
+}
+
+.navbar h3{
+    font-size:20px;
+}
+
+}
+
+@media(max-width:576px){
+
+.kpi-card h3{
+    font-size:24px;
+}
+
+.card-header h5{
+    font-size:15px;
+}
+
+.navbar h3{
+    font-size:18px;
+}
+
+}

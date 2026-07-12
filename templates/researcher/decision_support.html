@@ -1,0 +1,57 @@
+{% extends "researcher/layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="text-primary">
+
+Decision Support System
+
+</h2>
+
+<hr>
+
+<table class="table table-bordered table-striped">
+
+<thead class="table-dark">
+
+<tr>
+
+<th>Household</th>
+
+<th>Cluster</th>
+
+<th>Risk</th>
+
+<th>Recommendation</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in decision_summary %}
+
+<tr>
+
+<td>{{ row["Household_ID"] }}</td>
+
+<td>{{ row["Cluster_ID"] }}</td>
+
+<td>{{ row["RiskClass"] }}</td>
+
+<td>{{ row["Recommendation"] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

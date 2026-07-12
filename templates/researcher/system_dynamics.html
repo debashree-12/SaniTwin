@@ -1,0 +1,2779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+
+    <title>
+
+        System Dynamics Dashboard
+
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Google Font -->
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static',
+        filename='css/system_dynamics.css') }}">
+
+</head>
+
+<body>
+
+
+
+<!-- ============================================= -->
+<!-- MAIN CONTENT -->
+<!-- ============================================= -->
+
+<div class="main-content">
+
+    <!-- ============================================= -->
+    <!-- HEADER -->
+    <!-- ============================================= -->
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1>
+
+                <i class="bi bi-graph-up-arrow"></i>
+
+                System Dynamics Dashboard
+
+            </h1>
+
+            <p>
+
+                Rural Sanitation Digital Twin Simulation
+
+            </p>
+
+        </div>
+
+        <div class="header-right">
+
+            <span class="badge bg-success">
+
+                Simulation Completed
+
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- KPI CARDS -->
+    <!-- ============================================= -->
+
+    <div class="row mt-4">
+
+        <div class="col-lg-3">
+
+            <div class="kpi-card">
+
+                <i class="bi bi-house-door-fill"></i>
+
+                <h2>
+
+                    {{ total_households }}
+
+                </h2>
+
+                <p>
+
+                    Total Households
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="kpi-card">
+
+                <i class="bi bi-shield-fill-check"></i>
+
+                <h2>
+
+                    {{ avg_health }}
+
+                </h2>
+
+                <p>
+
+                    Average Health Index
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="kpi-card">
+
+                <i class="bi bi-exclamation-triangle-fill"></i>
+
+                <h2>
+
+                    {{ avg_risk }}
+
+                </h2>
+
+                <p>
+
+                    Average Risk Score
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="kpi-card">
+
+                <i class="bi bi-cpu-fill"></i>
+
+                <h2>
+
+                    {{ healthy_twins }}
+
+                </h2>
+
+                <p>
+
+                    Healthy Digital Twins
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ============================================= -->
+    <!-- PAGE TITLE -->
+    <!-- ============================================= -->
+
+    <div class="section-title mt-5">
+
+        <h3>
+
+            Phase 6
+
+            System Dynamics Simulation
+
+        </h3>
+
+        <hr>
+
+    </div>
+
+    <!-- ===================================================== -->
+<!-- PHASE 6.1 -->
+<!-- SYSTEM DYNAMICS VARIABLES -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4>
+
+            <i class="bi bi-diagram-3-fill"></i>
+
+            Phase 6.1
+
+            System Dynamics Variable Preparation
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <!-- STOCK VARIABLES -->
+
+            <div class="col-lg-4">
+
+                <div class="chart-card">
+
+                    <h4 class="text-primary">
+
+                        <i class="bi bi-box-seam-fill"></i>
+
+                        Stock Variables
+
+                    </h4>
+
+                    <hr>
+
+                    <ul class="list-group">
+
+                        {% for item in stock_variables %}
+
+                        <li class="list-group-item">
+
+                            {{ item }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- FLOW VARIABLES -->
+
+            <div class="col-lg-4">
+
+                <div class="chart-card">
+
+                    <h4 class="text-success">
+
+                        <i class="bi bi-arrow-left-right"></i>
+
+                        Flow Variables
+
+                    </h4>
+
+                    <hr>
+
+                    <ul class="list-group">
+
+                        {% for item in flow_variables %}
+
+                        <li class="list-group-item">
+
+                            {{ item }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- AUXILIARY VARIABLES -->
+
+            <div class="col-lg-4">
+
+                <div class="chart-card">
+
+                    <h4 class="text-danger">
+
+                        <i class="bi bi-gear-fill"></i>
+
+                        Auxiliary Variables
+
+                    </h4>
+
+                    <hr>
+
+                    <ul class="list-group">
+
+                        {% for item in auxiliary_variables %}
+
+                        <li class="list-group-item">
+
+                            {{ item }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- ===================================================== -->
+<!-- PHASE 6.2 -->
+<!-- STOCK AND FLOW MODEL -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5">
+
+    <div class="card-header bg-success text-white">
+
+        <h4>
+
+            <i class="bi bi-bezier2"></i>
+
+            Phase 6.2 Stock and Flow Model
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- ================================================= -->
+        <!-- STOCK VALUES -->
+        <!-- ================================================= -->
+
+        <div class="row">
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-house-fill"></i>
+
+                    <h2>{{ toilet_usage }}</h2>
+
+                    <p>Toilet Usage Stock</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-droplet-fill"></i>
+
+                    <h2>{{ water_stock }}</h2>
+
+                    <p>Water Availability</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-lightbulb-fill"></i>
+
+                    <h2>{{ awareness_stock }}</h2>
+
+                    <p>Awareness Stock</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-heart-fill"></i>
+
+                    <h2>{{ motivation_stock }}</h2>
+
+                    <p>Motivation Stock</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- ================================================= -->
+        <!-- FLOW RATES -->
+        <!-- ================================================= -->
+
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-success">
+
+                        Flow Rates
+
+                    </h4>
+
+                    <table class="table table-bordered">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Flow</th>
+
+                                <th>Rate</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for row in flow_table %}
+
+                            <tr>
+
+                                <td>{{ row.name }}</td>
+
+                                <td>{{ row.rate }}</td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <!-- ================================================= -->
+            <!-- EQUATIONS -->
+            <!-- ================================================= -->
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-primary">
+
+                        Stock Flow Equations
+
+                    </h4>
+
+                    <table class="table table-striped">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Stock</th>
+
+                                <th>Equation</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for eq in equations %}
+
+                            <tr>
+
+                                <td>{{ eq.stock }}</td>
+
+                                <td>
+
+                                    <code>
+
+                                        {{ eq.formula }}
+
+                                    </code>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- ================================================= -->
+        <!-- INFORMATION -->
+        <!-- ================================================= -->
+
+        <div class="info-box">
+
+            <h5>
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                Digital Twin Stock Flow Description
+
+            </h5>
+
+            <hr>
+
+            <p>
+
+                Stock variables represent the accumulated sanitation behaviour
+                of rural households.
+
+            </p>
+
+            <p>
+
+                Flow variables represent intervention activities such as
+                Awareness Campaign,
+                Water Supply Improvement,
+                Behaviour Change,
+                and Social Influence.
+
+            </p>
+
+            <p>
+
+                During simulation,
+                every stock variable changes dynamically
+                according to the flow equations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.3 -->
+<!-- SYSTEM DYNAMICS TIME SIMULATION -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5">
+
+    <div class="card-header bg-danger text-white">
+
+        <h4>
+
+            <i class="bi bi-graph-up-arrow"></i>
+
+            Phase 6.3
+
+            System Dynamics Time Simulation
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- ========================================= -->
+        <!-- Simulation Summary -->
+        <!-- ========================================= -->
+
+        <div class="row">
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        30
+
+                    </h2>
+
+                    <p>
+
+                        Simulation Days
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        {{ final_awareness }}
+
+                    </h2>
+
+                    <p>
+
+                        Final Awareness
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        {{ final_water }}
+
+                    </h2>
+
+                    <p>
+
+                        Water Availability
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        {{ final_motivation }}
+
+                    </h2>
+
+                    <p>
+
+                        Motivation
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        {{ final_toilet }}
+
+                    </h2>
+
+                    <p>
+
+                        Toilet Usage
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="kpi-card">
+
+                    <h2>
+
+                        {{ final_risk }}
+
+                    </h2>
+
+                    <p>
+
+                        Final Risk
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- ========================================= -->
+        <!-- Simulation Figure -->
+        <!-- ========================================= -->
+
+        <div class="chart-card">
+
+            <h4 class="text-primary">
+
+                Time Simulation Curve
+
+            </h4>
+
+            <hr>
+
+            <img
+
+            src="{{ url_for('static',
+
+            filename='assets/system_dynamics_simulation.png') }}"
+
+            class="img-fluid rounded shadow">
+
+        </div>
+
+        <br>
+
+        <!-- ========================================= -->
+        <!-- Simulation Table -->
+        <!-- ========================================= -->
+
+        <div class="chart-card">
+
+            <h4 class="text-success">
+
+                Final Simulation Output
+
+            </h4>
+
+            <table class="table table-bordered table-hover">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Variable</th>
+
+                        <th>Final Value</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Awareness</td>
+
+                        <td>{{ final_awareness }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Water Availability</td>
+
+                        <td>{{ final_water }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Motivation</td>
+
+                        <td>{{ final_motivation }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Toilet Usage</td>
+
+                        <td>{{ final_toilet }}</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Risk Score</td>
+
+                        <td>{{ final_risk }}</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <!-- ========================================= -->
+        <!-- Description -->
+        <!-- ========================================= -->
+
+        <div class="info-box">
+
+            <h5>
+
+                <i class="bi bi-lightbulb-fill"></i>
+
+                Simulation Interpretation
+
+            </h5>
+
+            <hr>
+
+            <p>
+
+                The System Dynamics simulation models sanitation behaviour
+                over a 30-day period.
+
+            </p>
+
+            <p>
+
+                Stocks increase continuously due to intervention flow rates.
+
+            </p>
+
+            <p>
+
+                Risk decreases dynamically with increasing awareness,
+                water availability,
+                motivation,
+                and toilet usage.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.4 : SCENARIO ANALYSIS -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5 border-0">
+
+    <div class="card-header text-white"
+         style="background:linear-gradient(90deg,#6f42c1,#4f46e5);">
+
+        <h3>
+
+            <i class="bi bi-bar-chart-line-fill"></i>
+
+            Phase 6.4
+
+            Scenario Analysis
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- ========================================== -->
+        <!-- Scenario KPI -->
+        <!-- ========================================== -->
+
+        <div class="row mb-4">
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-arrow-down-circle-fill text-danger"></i>
+
+                    <h2>
+
+                        {{ low_final }}
+
+                    </h2>
+
+                    <p>
+
+                        Low Intervention
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-arrow-down-circle-fill text-warning"></i>
+
+                    <h2>
+
+                        {{ medium_final }}
+
+                    </h2>
+
+                    <p>
+
+                        Medium Intervention
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <i class="bi bi-arrow-down-circle-fill text-success"></i>
+
+                    <h2>
+
+                        {{ high_final }}
+
+                    </h2>
+
+                    <p>
+
+                        High Intervention
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========================================== -->
+        <!-- Scenario Graph -->
+        <!-- ========================================== -->
+
+        <div class="chart-card">
+
+            <h4 class="text-primary">
+
+                Scenario Comparison
+
+            </h4>
+
+            <hr>
+
+            <img
+
+            src="{{ url_for('static',
+            filename='assets/scenario_analysis.png') }}"
+
+            class="img-fluid rounded shadow">
+
+        </div>
+
+        <br>
+
+        <!-- ========================================== -->
+        <!-- Scenario Table -->
+        <!-- ========================================== -->
+
+        <div class="chart-card">
+
+            <h4 class="text-success">
+
+                Scenario Summary
+
+            </h4>
+
+            <table class="table table-hover table-bordered">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>Scenario</th>
+
+                    <th>Final Risk</th>
+
+                    <th>Impact</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                <tr>
+
+                    <td>
+
+                        Low Intervention
+
+                    </td>
+
+                    <td>
+
+                        {{ low_final }}
+
+                    </td>
+
+                    <td>
+
+                        Limited Improvement
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+
+                        Medium Intervention
+
+                    </td>
+
+                    <td>
+
+                        {{ medium_final }}
+
+                    </td>
+
+                    <td>
+
+                        Moderate Improvement
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+
+                        High Intervention
+
+                    </td>
+
+                    <td>
+
+                        {{ high_final }}
+
+                    </td>
+
+                    <td>
+
+                        Maximum Improvement
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <!-- ========================================== -->
+        <!-- Recommendation -->
+        <!-- ========================================== -->
+
+        <div class="alert alert-info shadow">
+
+            <h5>
+
+                <i class="bi bi-lightbulb-fill"></i>
+
+                Research Observation
+
+            </h5>
+
+            <hr>
+
+            <p>
+
+                Scenario analysis evaluates how different intervention
+                intensities influence sanitation behaviour over time.
+
+            </p>
+
+            <ul>
+
+                <li>
+
+                    Low Intervention shows slow risk reduction.
+
+                </li>
+
+                <li>
+
+                    Medium Intervention provides balanced improvement.
+
+                </li>
+
+                <li>
+
+                    High Intervention achieves the fastest reduction in
+                    sanitation risk.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.5 : HOUSEHOLD DYNAMIC DIGITAL TWIN -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5 border-0">
+
+    <div class="card-header text-white"
+         style="background:linear-gradient(90deg,#0d6efd,#20c997);">
+
+        <h3>
+
+            <i class="bi bi-cpu-fill"></i>
+
+            Phase 6.5
+
+            Household-wise Dynamic Digital Twin Update
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- ====================================== -->
+        <!-- KPI CARDS -->
+        <!-- ====================================== -->
+
+        <div class="row mb-4">
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <h2>{{ avg_old_risk }}</h2>
+
+                    <p>Average Old Risk</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <h2>{{ avg_updated_risk }}</h2>
+
+                    <p>Average Updated Risk</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <h2>{{ avg_risk_reduction }}</h2>
+
+                    <p>Average Risk Reduction</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="kpi-card">
+
+                    <h2>{{ improvement_factor }}</h2>
+
+                    <p>Improvement Factor</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ====================================== -->
+        <!-- OLD VS UPDATED -->
+        <!-- ====================================== -->
+
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-primary">
+
+                        Old Risk Distribution
+
+                    </h4>
+
+                    <table class="table table-bordered">
+
+                        <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Risk Class</th>
+
+                            <th>Households</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+
+                            <td>Low</td>
+
+                            <td>{{ old_low }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Medium</td>
+
+                            <td>{{ old_medium }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>High</td>
+
+                            <td>{{ old_high }}</td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-success">
+
+                        Updated Risk Distribution
+
+                    </h4>
+
+                    <table class="table table-bordered">
+
+                        <thead class="table-dark">
+
+                        <tr>
+
+                            <th>Risk Class</th>
+
+                            <th>Households</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                        <tr>
+
+                            <td>Low</td>
+
+                            <td>{{ updated_low }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>Medium</td>
+
+                            <td>{{ updated_medium }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>High</td>
+
+                            <td>{{ updated_high }}</td>
+
+                        </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- ====================================== -->
+        <!-- TOP HOUSEHOLDS -->
+        <!-- ====================================== -->
+
+        <div class="chart-card">
+
+            <h4 class="text-danger">
+
+                Top Updated High Risk Twins
+
+            </h4>
+
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>Twin ID</th>
+
+                    <th>Updated Risk</th>
+
+                    <th>Reduction</th>
+
+                    <th>Status</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for twin in top_twins %}
+
+                <tr>
+
+                    <td>{{ twin.id }}</td>
+
+                    <td>{{ twin.risk }}</td>
+
+                    <td>{{ twin.reduction }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+
+                            {{ twin.status }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <div class="alert alert-success">
+
+            <h5>
+
+                <i class="bi bi-check-circle-fill"></i>
+
+                Digital Twin Update Summary
+
+            </h5>
+
+            <hr>
+
+            <p>
+
+                Household Digital Twins are updated dynamically using the
+                improvement factor obtained from System Dynamics simulation.
+
+            </p>
+
+            <p>
+
+                The updated risk score reflects the expected sanitation
+                improvement after intervention.
+
+            </p>
+
+            <p>
+
+                Each household Digital Twin now contains its own updated
+                sanitation status and decision-support information.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.6 : FINAL DECISION SUPPORT -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5 border-0">
+
+    <div class="card-header text-white"
+        style="background:linear-gradient(90deg,#6610f2,#0dcaf0);">
+
+        <h3>
+
+            <i class="bi bi-lightbulb-fill"></i>
+
+            Phase 6.6
+
+            Final Digital Twin Decision Support System
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- =============================================== -->
+        <!-- KPI CARDS -->
+        <!-- =============================================== -->
+
+        <div class="row mb-4">
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <h2>{{ avg_updated_risk }}</h2>
+
+                    <p>
+
+                        Average Updated Risk
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <h2>{{ total_households }}</h2>
+
+                    <p>
+
+                        Digital Twins Analysed
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="kpi-card">
+
+                    <h2>{{ critical_households }}</h2>
+
+                    <p>
+
+                        Critical Households
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =============================================== -->
+        <!-- PRIORITY DISTRIBUTION -->
+        <!-- =============================================== -->
+
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-danger">
+
+                        Final Priority Distribution
+
+                    </h4>
+
+                    <canvas id="priorityChart" height="300"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- =========================================== -->
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4 class="text-primary">
+
+                        Recommendation Distribution
+
+                    </h4>
+
+                    <canvas id="recommendationChart" height="300"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- =============================================== -->
+        <!-- TOP PRIORITY TABLE -->
+        <!-- =============================================== -->
+
+        <div class="chart-card">
+
+            <h4>
+
+                Top 20 High Priority Digital Twins
+
+            </h4>
+
+            <table class="table table-hover table-striped">
+
+                <thead class="table-dark">
+
+                <tr>
+
+                    <th>Twin ID</th>
+
+                    <th>Village</th>
+
+                    <th>Updated Risk</th>
+
+                    <th>Priority</th>
+
+                    <th>Recommendation</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for row in decision_table %}
+
+                <tr>
+
+                    <td>{{ row.id }}</td>
+
+                    <td>{{ row.village }}</td>
+
+                    <td>{{ row.risk }}</td>
+
+                    <td>
+
+                        <span class="badge bg-danger">
+
+                            {{ row.priority }}
+
+                        </span>
+
+                    </td>
+
+                    <td>{{ row.recommendation }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <br>
+
+        <!-- =============================================== -->
+        <!-- DECISION SUMMARY -->
+        <!-- =============================================== -->
+
+        <div class="alert alert-info">
+
+            <h4>
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                Decision Support Summary
+
+            </h4>
+
+            <hr>
+
+            <ul>
+
+                <li>
+
+                    Digital Twins are ranked according to the updated household risk.
+
+                </li>
+
+                <li>
+
+                    High-risk households receive immediate intervention recommendations.
+
+                </li>
+
+                <li>
+
+                    Medium-risk households are assigned awareness and water-supply programmes.
+
+                </li>
+
+                <li>
+
+                    Low-risk households remain under routine monitoring.
+
+                </li>
+
+                <li>
+
+                    This module provides the final intervention strategy for sanitation planning.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.7 : SENSITIVITY ANALYSIS -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5 border-0">
+
+    <div class="card-header text-white"
+        style="background:linear-gradient(90deg,#198754,#20c997);">
+
+        <h3>
+
+            <i class="bi bi-sliders"></i>
+
+            Phase 6.7
+
+            System Dynamics Sensitivity Analysis
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <!-- ======================================== -->
+            <!-- LEFT -->
+            <!-- ======================================== -->
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4>
+
+                        Sensitivity Score
+
+                    </h4>
+
+                    <canvas id="sensitivityChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <!-- ======================================== -->
+            <!-- RIGHT -->
+            <!-- ======================================== -->
+
+            <div class="col-lg-6">
+
+                <table class="table table-bordered table-striped">
+
+                    <thead class="table-success">
+
+                    <tr>
+
+                        <th>Parameter</th>
+
+                        <th>Average</th>
+
+                        <th>Influence</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr>
+
+                        <td>Toilet Usage</td>
+
+                        <td>{{ avg_tu }}</td>
+
+                        <td>
+
+                            <span class="badge bg-danger">
+
+                                High
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Water Availability</td>
+
+                        <td>{{ avg_wa }}</td>
+
+                        <td>
+
+                            <span class="badge bg-dark">
+
+                                Very High
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Awareness</td>
+
+                        <td>{{ avg_aw }}</td>
+
+                        <td>
+
+                            <span class="badge bg-warning text-dark">
+
+                                Medium
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Motivation</td>
+
+                        <td>{{ avg_mot }}</td>
+
+                        <td>
+
+                            <span class="badge bg-danger">
+
+                                High
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- ======================================== -->
+
+        <div class="alert alert-success">
+
+            <h4>
+
+                <i class="bi bi-clipboard-data-fill"></i>
+
+                Technical Interpretation
+
+            </h4>
+
+            <hr>
+
+            <ul>
+
+                <li>
+
+                    Water Availability is the most influential stock variable affecting sanitation behaviour.
+
+                </li>
+
+                <li>
+
+                    Toilet Usage directly controls overall sanitation performance.
+
+                </li>
+
+                <li>
+
+                    Motivation significantly affects future behavioural improvement.
+
+                </li>
+
+                <li>
+
+                    Awareness contributes to behavioural change but has comparatively lower sensitivity.
+
+                </li>
+
+                <li>
+
+                    These sensitivity levels help prioritize intervention strategies in the Digital Twin framework.
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PHASE 6.8 : SYSTEM PERFORMANCE -->
+<!-- ===================================================== -->
+
+<div class="card shadow-lg mt-5 border-0">
+
+    <div class="card-header text-white"
+        style="background:linear-gradient(90deg,#0d6efd,#6610f2);">
+
+        <h3>
+
+            <i class="bi bi-speedometer2"></i>
+
+            Phase 6.8
+
+            System Performance Evaluation
+
+        </h3>
+
+    </div>
+
+    <div class="card-body">
+
+        <!-- KPI Cards -->
+
+        <div class="row text-center">
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ initial_risk }}</h2>
+
+                    <p>Initial Risk</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ updated_risk }}</h2>
+
+                    <p>Updated Risk</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ risk_reduction }}</h2>
+
+                    <p>Risk Reduction</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ improvement }}%</h2>
+
+                    <p>Improvement</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ health_before }}</h2>
+
+                    <p>Health Before</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-2">
+
+                <div class="performance-card">
+
+                    <h2>{{ health_after }}</h2>
+
+                    <p>Health After</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="row">
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4>
+
+                        Risk Comparison
+
+                    </h4>
+
+                    <canvas id="riskComparisonChart"></canvas>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="chart-card">
+
+                    <h4>
+
+                        Health Index Comparison
+
+                    </h4>
+
+                    <canvas id="healthComparisonChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="alert alert-primary">
+
+            <h4>
+
+                <i class="bi bi-info-circle-fill"></i>
+
+                Technical Interpretation
+
+            </h4>
+
+            <hr>
+
+            <ul>
+
+                <li>
+
+                    System Dynamics reduced the overall sanitation risk by
+                    <b>{{ risk_reduction }}</b> points.
+
+                </li>
+
+                <li>
+
+                    Overall improvement achieved after intervention is
+
+                    <b>{{ improvement }}%</b>.
+
+                </li>
+
+                <li>
+
+                    Health Index increased from
+
+                    <b>{{ health_before }}</b>
+
+                    to
+
+                    <b>{{ health_after }}</b>.
+
+                </li>
+
+                <li>
+
+                    The simulation demonstrates positive behavioural change
+                    through Awareness, Water Availability,
+                    Motivation and Toilet Usage stocks.
+
+                </li>
+
+                <li>
+
+                    This validates the effectiveness of the Digital Twin–
+                    System Dynamics framework.
+
+                </li>
+
+            </ul>
+
+        </div>
+        <hr class="my-5">
+
+        <div class="container-fluid">
+
+        <h2 class="fw-bold text-primary">
+
+        Bayesian Network + System Dynamics Integration
+
+        </h2>
+
+        <p class="text-muted">
+
+        This section integrates Bayesian reasoning,
+        System Dynamics simulation,
+        Digital Twin synchronization,
+        future prediction,
+        resource allocation,
+        and decision support.
+
+        </p>
+
+        </div>
+
+        <!-- ============================================= -->
+<!-- BN + SD KPI CARDS -->
+<!-- ============================================= -->
+
+<div class="row mt-4">
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>{{ total_households }}</h2>
+
+            <p>Total Households</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>{{ avg_risk }}</h2>
+
+            <p>Average Risk</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>{{ avg_health }}</h2>
+
+            <p>Health Index</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>{{ high_risk }}</h2>
+
+            <p>High Risk</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>{{ validation_accuracy }}%</h2>
+
+            <p>Validation</p>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-2">
+
+        <div class="kpi-card">
+
+            <h2>ONLINE</h2>
+
+            <p>Digital Twin</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- BN SD ARCHITECTURE -->
+<!-- ============================================= -->
+
+<div class="row mt-5">
+
+<div class="col-lg-4">
+
+<div class="chart-card">
+
+<h4>BN + SD Architecture</h4>
+
+<img src="{{ url_for('static',filename='images/BN_SD_Integration.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="chart-card">
+
+<h4>System Dynamics</h4>
+
+<img src="{{ url_for('static',filename='images/System_Dynamics_Diagram.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+<div class="col-lg-4">
+
+<div class="chart-card">
+
+<h4>Future Workflow</h4>
+
+<img src="{{ url_for('static',filename='images/Future_Prediction_Workflow.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- DIGITAL TWIN ARCHITECTURE -->
+<!-- ============================================= -->
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Complete Digital Twin Architecture</h4>
+
+<img src="{{ url_for('static',
+filename='images/Complete_Digital_Twin_Architecture.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Risk Distribution</h4>
+
+<img src="{{ url_for('static',
+filename='images/Risk_Distribution.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- FUTURE RISK -->
+<!-- ============================================= -->
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Future Risk Prediction</h4>
+
+<img src="{{ url_for('static',
+filename='images/Future_Risk_Distribution.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Risk Comparison</h4>
+
+<img src="{{ url_for('static',
+filename='images/Risk_Comparison.png') }}"
+class="img-fluid rounded">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ============================================= -->
+<!-- BN SD ANALYTICS -->
+<!-- ============================================= -->
+
+<div class="row mt-5">
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Risk Distribution</h4>
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Future Risk Prediction</h4>
+
+<canvas id="futureRiskChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Scenario Comparison</h4>
+
+<canvas id="scenarioChart"></canvas>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="chart-card">
+
+<h4>Resource Allocation</h4>
+
+<canvas id="resourceChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row mt-4">
+
+<div class="col-lg-12">
+
+<div class="chart-card">
+
+<h4>Monitoring Frequency</h4>
+
+<canvas id="monitorChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+    </div>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+
+</script>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+new Chart(document.getElementById("priorityChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["Critical","Very High","High","Medium","Low"],
+
+datasets:[{
+
+label:"Households",
+
+data:[
+
+{{ priority_critical }},
+
+{{ priority_veryhigh }},
+
+{{ priority_high }},
+
+{{ priority_medium }},
+
+{{ priority_low }}
+
+],
+
+backgroundColor:[
+
+"#8B0000",
+
+"#DC3545",
+
+"#FD7E14",
+
+"#FFC107",
+
+"#198754"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+}
+
+}
+
+});
+
+
+
+new Chart(document.getElementById("recommendationChart"),{
+
+type:"pie",
+
+data:{
+
+labels:[
+
+"Routine",
+
+"Monitoring",
+
+"Awareness",
+
+"Immediate",
+
+"Construction"
+
+],
+
+datasets:[{
+
+data:[
+
+{{ routine }},
+
+{{ monitoring }},
+
+{{ awareness }},
+
+{{ immediate }},
+
+{{ construction }}
+
+],
+
+backgroundColor:[
+
+"#198754",
+
+"#20c997",
+
+"#ffc107",
+
+"#fd7e14",
+
+"#dc3545"
+
+]
+
+}]
+
+}
+
+});
+
+</script>
+
+<script>
+
+new Chart(document.getElementById("sensitivityChart"),{
+
+type:"bar",
+
+data:{
+
+labels:[
+
+"Toilet Usage",
+
+"Water",
+
+"Awareness",
+
+"Motivation"
+
+],
+
+datasets:[{
+
+label:"Average Value",
+
+data:[
+
+{{ avg_tu }},
+
+{{ avg_wa }},
+
+{{ avg_aw }},
+
+{{ avg_mot }}
+
+],
+
+backgroundColor:[
+
+"#dc3545",
+
+"#0d6efd",
+
+"#ffc107",
+
+"#198754"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+},
+
+scales:{
+
+y:{
+
+beginAtZero:true
+
+}
+
+}
+
+}
+
+});
+
+</script>
+
+<script>
+
+new Chart(document.getElementById("riskComparisonChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["Initial Risk","Updated Risk"],
+
+datasets:[{
+
+data:[
+
+{{ initial_risk }},
+
+{{ updated_risk }}
+
+],
+
+backgroundColor:[
+
+"#dc3545",
+
+"#198754"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+}
+
+}
+
+});
+
+
+
+
+
+new Chart(document.getElementById("healthComparisonChart"),{
+
+type:"bar",
+
+data:{
+
+labels:["Before","After"],
+
+datasets:[{
+
+data:[
+
+{{ health_before }},
+
+{{ health_after }}
+
+],
+
+backgroundColor:[
+
+"#ffc107",
+
+"#20c997"
+
+]
+
+}]
+
+},
+
+options:{
+
+responsive:true,
+
+plugins:{
+
+legend:{display:false}
+
+}
+
+}
+
+});
+
+</script>
+
+<script>
+
+const riskData={{ risk_distribution|default({},true)|tojson }};
+const futureData={{ future_risk|default({},true)|tojson }};
+const scenarioData={{ scenario_chart|default({},true)|tojson }};
+const resourceData={{ resource_chart|default({},true)|tojson }};
+const monitorData={{ monitoring_chart|default({},true)|tojson }};
+
+function drawBar(id,data,label,color){
+
+let ctx=document.getElementById(id);
+
+if(!ctx) return;
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels:Object.keys(data),
+
+datasets:[{
+
+label:label,
+
+data:Object.values(data),
+
+backgroundColor:color
+
+}]
+
+},
+
+options:{responsive:true}
+
+});
+
+}
+
+drawBar("riskChart",riskData,"Risk","#dc3545");
+drawBar("futureRiskChart",futureData,"Future","#198754");
+drawBar("scenarioChart",scenarioData,"Scenario","#0d6efd");
+drawBar("resourceChart",resourceData,"Resource","#ffc107");
+drawBar("monitorChart",monitorData,"Monitoring","#17a2b8");
+
+</script>
+
+
+</body>
+
+</html>

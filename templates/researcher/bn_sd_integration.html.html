@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BN + System Dynamics Integration Dashboard
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static',
+        filename='assets/css/style.css') }}">
+
+    <!-- Chart.js -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<div class="container-fluid mt-4">
+
+    <div class="row">
+
+        <div class="col-md-12">
+
+            <h2 class="text-primary fw-bold">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+                Bayesian Network +
+                System Dynamics Integration Dashboard
+
+            </h2>
+
+            <hr>
+
+        </div>
+
+    </div>
+
+
+<div class="row">
+
+<!-- ================================================= -->
+<!-- SIDEBAR -->
+<!-- ================================================= -->
+
+<div class="col-md-2 bg-dark text-white vh-100 p-0">
+
+    <div class="text-center py-4">
+
+        <h4>
+
+            <i class="fa-solid fa-earth-asia"></i>
+
+            Sanitation DT
+
+        </h4>
+
+        <hr class="text-light">
+
+    </div>
+
+    <ul class="nav flex-column">
+
+        <li class="nav-item">
+
+            <a class="nav-link text-white"
+            href="{{ url_for('researcher_dashboard') }}">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a class="nav-link text-white"
+            href="{{ url_for('bayesian') }}">
+
+                <i class="fa-solid fa-network-wired"></i>
+
+                Bayesian Network
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a class="nav-link text-white"
+            href="{{ url_for('system_dynamics') }}">
+
+                <i class="fa-solid fa-wave-square"></i>
+
+                System Dynamics
+
+            </a>
+
+        </li>
+
+        <li class="nav-item">
+
+            <a class="nav-link active bg-primary text-white"
+            href="{{ url_for('bn_sd_integration') }}">
+
+                <i class="fa-solid fa-link"></i>
+
+                BN + SD Integration
+
+            </a>
+
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- ================================================= -->
+<!-- MAIN CONTENT -->
+<!-- ================================================= -->
+
+<div class="col-md-10">
+
+<!-- ================================================= -->
+<!-- TOP NAVBAR -->
+<!-- ================================================= -->
+
+<nav class="navbar navbar-light bg-white shadow-sm mb-4">
+
+<div class="container-fluid">
+
+<h3>
+
+Bayesian Network + System Dynamics Integration Dashboard
+
+</h3>
+
+<div>
+
+<span class="badge bg-success">
+
+Digital Twin Active
+
+</span>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- ================================================= -->
+<!-- WELCOME SECTION -->
+<!-- ================================================= -->
+
+<div class="container-fluid mb-4">
+
+    <div class="card shadow border-0">
+
+        <div class="card-body">
+
+            <h2 class="fw-bold text-primary">
+
+                Bayesian Network + System Dynamics Integration
+
+            </h2>
+
+            <p class="text-muted">
+
+                This dashboard integrates Bayesian Network reasoning,
+                System Dynamics simulation and Digital Twin technology
+                for real-time rural sanitation monitoring, prediction,
+                intervention planning and decision support.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- KPI CARDS -->
+<!-- ================================================= -->
+
+<div class="container-fluid">
+
+<div class="row g-4">
+
+<!-- Total Households -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-house fa-2x text-primary mb-3"></i>
+
+<h3>
+
+{{ total_households }}
+
+</h3>
+
+<p>Total Households</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Average Risk -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-triangle-exclamation fa-2x text-danger mb-3"></i>
+
+<h3>
+
+{{ avg_risk }}
+
+</h3>
+
+<p>Average Risk Score</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Health Index -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-heart-pulse fa-2x text-success mb-3"></i>
+
+<h3>
+
+{{ avg_health }}
+
+</h3>
+
+<p>Health Index</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- High Risk -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-circle-exclamation fa-2x text-danger mb-3"></i>
+
+<h3>
+
+{{ high_risk }}
+
+</h3>
+
+<p>High Risk</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Validation -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-check-double fa-2x text-success mb-3"></i>
+
+<h3>
+
+{{ validation_accuracy }}%
+
+</h3>
+
+<p>Validation Accuracy</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- Digital Twin -->
+
+<div class="col-lg-2 col-md-4">
+
+<div class="card shadow text-center">
+
+<div class="card-body">
+
+<i class="fa-solid fa-microchip fa-2x text-info mb-3"></i>
+
+<h3>
+
+ONLINE
+
+</h3>
+
+<p>Digital Twin</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<!-- ================================================= -->
+<!-- ARCHITECTURE SECTION -->
+<!-- ================================================= -->
+
+<div class="container-fluid">
+
+<div class="row">
+
+    <!-- BN SD Architecture -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-diagram-project"></i>
+
+                    BN–SD Integration Architecture
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+
+                src="{{ url_for('static', filename='images/BN_SD_Integration.png') }}"
+
+                class="img-fluid rounded"
+
+                style="height:280px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- System Dynamics -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-success text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-wave-square"></i>
+
+                    System Dynamics Model
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+
+                src="{{ url_for('static', filename='images/System_Dynamics_Diagram.png') }}"
+
+                class="img-fluid rounded"
+
+                style="height:280px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Future Workflow -->
+
+    <div class="col-lg-4 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-info text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    Future Prediction Workflow
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+
+                src="{{ url_for('static', filename='images/Future_Prediction_Workflow.png') }}"
+
+                class="img-fluid rounded"
+
+                style="height:280px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- DIGITAL TWIN ARCHITECTURE -->
+<!-- ================================================= -->
+
+<div class="container-fluid mt-3">
+
+<div class="row">
+
+    <!-- Digital Twin Architecture -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-dark text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-microchip"></i>
+
+                    Complete Digital Twin Architecture
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+                src="{{ url_for('static', filename='images/Complete_Digital_Twin_Architecture.png') }}"
+                class="img-fluid rounded"
+                style="height:400px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Distribution -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    Household Risk Distribution
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+                src="{{ url_for('static', filename='images/Risk_Distribution.png') }}"
+                class="img-fluid rounded"
+                style="height:400px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- FUTURE RISK & RISK COMPARISON -->
+<!-- ================================================= -->
+
+<div class="container-fluid">
+
+<div class="row">
+
+    <!-- Future Risk -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-warning">
+
+                <h5>
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Future Risk Prediction
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+                src="{{ url_for('static', filename='images/Future_Risk_Distribution.png') }}"
+                class="img-fluid rounded"
+                style="height:350px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Risk Comparison -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow h-100">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    Risk Comparison
+
+                </h5>
+
+            </div>
+
+            <div class="card-body text-center">
+
+                <img
+                src="{{ url_for('static', filename='images/Risk_Comparison.png') }}"
+                class="img-fluid rounded"
+                style="height:350px; object-fit:contain;">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- BN-SD ANALYTICS -->
+<!-- ================================================= -->
+
+<div class="container-fluid mt-4">
+
+<div class="row">
+
+    <!-- Risk Distribution -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-danger text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    Risk Distribution
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="riskChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Future Risk -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Future Risk Prediction
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="futureRiskChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row">
+
+    <!-- Scenario Comparison -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-primary text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-scale-balanced"></i>
+
+                    Scenario Comparison
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="scenarioChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Resource Allocation -->
+
+    <div class="col-lg-6 mb-4">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-warning">
+
+                <h5>
+
+                    <i class="fa-solid fa-sitemap"></i>
+
+                    Resource Allocation
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="resourceChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row">
+
+    <!-- Monitoring -->
+
+    <div class="col-lg-12">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-info text-white">
+
+                <h5>
+
+                    <i class="fa-solid fa-eye"></i>
+
+                    Monitoring Frequency
+
+                </h5>
+
+            </div>
+
+            <div class="card-body">
+
+                <canvas id="monitorChart"></canvas>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+
+<script>
+
+const riskData = {{ risk_distribution|default({}, true)|tojson }};
+const futureData = {{ future_risk|default({}, true)|tojson }};
+const scenarioData = {{ scenario_chart|default({}, true)|tojson }};
+const resourceData = {{ resource_chart|default({}, true)|tojson }};
+const monitorData = {{ monitoring_chart|default({}, true)|tojson }};
+
+</script>
+
+<script>
+
+function drawBar(id,data,label,color){
+
+    const ctx=document.getElementById(id);
+
+    if(!ctx) return;
+
+    new Chart(ctx,{
+
+        type:'bar',
+
+        data:{
+
+            labels:Object.keys(data),
+
+            datasets:[{
+
+                label:label,
+
+                data:Object.values(data),
+
+                backgroundColor:color
+
+            }]
+        },
+
+        options:{
+            responsive:true
+        }
+
+    });
+
+}
+
+drawBar("riskChart",riskData,"Risk","#dc3545");
+
+drawBar("futureRiskChart",futureData,"Future Risk","#28a745");
+
+drawBar("scenarioChart",scenarioData,"Priority","#0d6efd");
+
+drawBar("resourceChart",resourceData,"Resources","#ffc107");
+
+drawBar("monitorChart",monitorData,"Monitoring","#17a2b8");
+
+</script>

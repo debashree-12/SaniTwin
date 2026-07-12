@@ -1,0 +1,8 @@
+<h2>K-Distance Graph</h2>
+
+<img
+
+src="{{ url_for('static',
+filename='dbscan/k-distances.png') }}"
+
+style="width:100%;border-radius:15px;">

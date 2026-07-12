@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Bayesian Decision Dashboard</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+<!-- CSS -->
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/bayesian.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- ================================================= -->
+<!-- HEADER -->
+<!-- ================================================= -->
+
+<header class="dashboard-header">
+
+<div class="container text-center">
+
+<img src="{{ url_for('static', filename='assets/logo.png') }}"
+    alt="Logo">
+
+<h1>
+
+Digital Twin Based Rural Sanitation Dashboard
+
+</h1>
+
+<h4>
+
+Bayesian Network Decision Support System
+
+</h4>
+
+<p>
+
+PMEC Berhampur | Research Internship
+
+</p>
+
+</div>
+
+</header>
+
+
+
+<div class="container-fluid mt-4">
+
+<!-- ================================================= -->
+<!-- KPI CARDS -->
+<!-- ================================================= -->
+
+<div class="row g-4">
+
+<div class="col-lg-3">
+
+<div class="kpi-card">
+
+<i class="bi bi-house-fill"></i>
+
+<h2>{{ total_households }}</h2>
+
+<p>Total Households</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="kpi-card">
+
+<i class="bi bi-diagram-3-fill"></i>
+
+<h2>{{ total_clusters }}</h2>
+
+<p>DBSCAN Clusters</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="kpi-card">
+
+<i class="bi bi-shield-fill-exclamation"></i>
+
+<h2>{{ avg_risk }}</h2>
+
+<p>Average Risk Score</p>
+
+</div>
+
+</div>
+
+<div class="col-lg-3">
+
+<div class="kpi-card">
+
+<i class="bi bi-graph-up-arrow"></i>
+
+<h2>{{ accuracy }}%</h2>
+
+<p>Bayesian Accuracy</p>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+<!-- ================================================= -->
+<!-- NETWORK STRUCTURE -->
+<!-- ================================================= -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4>
+            <i class="bi bi-diagram-3-fill"></i>
+            Bayesian Network Structure
+        </h4>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <img
+            src="{{ url_for('static', filename='assets/bn_structure.png') }}"
+            class="img-fluid rounded shadow"
+            style="max-height:650px;">
+
+    </div>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-3">
+                <h3>{{ total_nodes }}</h3>
+                <p>Total Nodes</p>
+            </div>
+
+            <div class="col-md-3">
+                <h3>{{ total_edges }}</h3>
+                <p>Total Edges</p>
+            </div>
+
+            <div class="col-md-3">
+                <h3>{{ total_cpds }}</h3>
+                <p>Conditional Probability Tables</p>
+            </div>
+
+            <div class="col-md-3">
+
+                {% if model_valid %}
+
+                <span class="badge bg-success fs-5">
+
+                    VALID MODEL
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger fs-5">
+
+                    INVALID MODEL
+
+                </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- CHARTS -->
+<!-- ================================================= -->
+
+<div class="row">
+
+<div class="col-lg-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-primary text-white">
+
+Risk Distribution
+
+</div>
+
+<div class="card-body">
+
+<div style="height:350px">
+
+<canvas id="riskChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6 mb-4">
+
+<div class="card shadow h-100">
+
+<div class="card-header bg-success text-white">
+
+Cluster Average Risk
+
+</div>
+
+<div class="card-body">
+
+<div style="height:350px">
+
+<canvas id="clusterChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-lg-8 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+
+Scenario Analysis
+
+</div>
+
+<div class="card-body">
+
+<div style="height:400px">
+
+<canvas id="scenarioChart" height="120"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+Household Risk
+
+</div>
+
+<div class="card-body">
+
+<div style="height:400px">
+
+<canvas id="householdChart"></canvas>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+<!-- ================================================= -->
+<!-- DECISION SUPPORT -->
+<!-- ================================================= -->
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+Decision Support Recommendation
+
+</div>
+
+<div class="card-body">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<h5>
+
+Best Intervention
+
+</h5>
+
+<h3 class="text-success">
+
+{{ best_scenario }}
+
+</h3>
+
+</div>
+
+<div class="col-md-4">
+
+<h5>
+
+Adoption Probability
+
+</h5>
+
+<h3>
+
+{{ best_probability }} %
+
+</h3>
+
+</div>
+
+<div class="col-md-4">
+
+<h5>
+
+Improvement
+
+</h5>
+
+<h3>
+
+{{ improvement }} %
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<hr>
+
+<div class="text-center">
+
+<a href="/download/scenario"
+
+class="btn btn-primary">
+
+<i class="bi bi-download"></i>
+
+Scenario Report
+
+</a>
+
+<a href="/download/evaluation"
+
+class="btn btn-success">
+
+<i class="bi bi-download"></i>
+
+Evaluation Report
+
+</a>
+
+<a href="/download/decision"
+
+class="btn btn-warning">
+
+<i class="bi bi-download"></i>
+
+Decision Report
+
+</a>
+
+</div>
+
+<br>
+
+<!-- ================================================= -->
+<!-- DOWNLOAD REPORTS -->
+<!-- ================================================= -->
+
+<div class="card shadow mb-4">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+
+<i class="bi bi-download"></i>
+
+Download Reports
+
+</h4>
+
+</div>
+
+<div class="card-body text-center">
+
+<a href="/download/scenario"
+
+class="btn btn-primary m-2">
+
+Scenario Report
+
+</a>
+
+<a href="/download/decision"
+
+class="btn btn-success m-2">
+
+Decision Report
+
+</a>
+
+<a href="/download/evaluation"
+
+class="btn btn-warning m-2">
+
+Evaluation Report
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- REPORTS -->
+<!-- ================================================= -->
+
+<div class="row">
+
+<div class="col-lg-6">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Model Evaluation
+
+</div>
+
+<div class="card-body table-responsive">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Metric</th>
+
+<th>Value</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in evaluation_summary %}
+
+<tr>
+
+{% for value in row.values() %}
+
+<td>{{ value }}</td>
+
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-6">
+
+<div class="card shadow">
+
+<div class="card-header">
+
+Decision Report
+
+</div>
+
+<div class="card-body table-responsive">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+{% for key in decision_summary[0].keys() %}
+
+<th>{{ key }}</th>
+
+{% endfor %}
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in decision_summary %}
+
+<tr>
+
+{% for value in row.values() %}
+
+<td>{{ value }}</td>
+
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<br>
+
+
+<!-- ================================================= -->
+<!-- RESEARCH FINDINGS -->
+<!-- ================================================= -->
+
+<div class="card shadow mb-5">
+
+<div class="card-header bg-info text-white">
+
+<h4>
+
+Research Findings
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<ul>
+
+<li>339 households analysed using Digital Twin.</li>
+
+<li>DBSCAN identified sanitation behaviour clusters.</li>
+
+<li>Bayesian Network predicted toilet adoption probability.</li>
+
+<li>Scenario Analysis evaluated intervention strategies.</li>
+
+<li>Decision Support generated household recommendations.</li>
+
+<li>GIS visualized sanitation hotspots.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<footer>
+
+Digital Twin Research Internship |
+PMEC Berhampur |
+Developed by Debashree Behera
+
+</footer>
+
+<script>
+
+const riskLabels = {{ risk_labels|tojson }};
+const riskValues = {{ risk_values|tojson }};
+
+const clusterLabels = {{ cluster_labels|tojson }};
+const clusterValues = {{ cluster_values|tojson }};
+
+const scenarioLabels = {{ scenario_labels|tojson }};
+const scenarioValues = {{ scenario_values|tojson }};
+
+const totalNodes = {{ total_nodes }};
+const totalEdges = {{ total_edges }};
+const totalCPDs = {{ total_cpds }};
+const accuracy = {{ accuracy }};
+const avgRisk = {{ avg_risk }};
+
+</script>
+
+<script src="{{ url_for('static', filename='js/bayesian.js') }}"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

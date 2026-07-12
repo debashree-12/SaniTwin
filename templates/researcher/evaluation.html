@@ -1,0 +1,49 @@
+{% extends "researcher/layout.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="text-primary">
+
+Bayesian Model Evaluation
+
+</h2>
+
+<hr>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Metric</th>
+
+<th>Value</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in evaluation_summary %}
+
+<tr>
+
+<td>{{ row["Metric"] }}</td>
+
+<td>{{ row["Value"] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

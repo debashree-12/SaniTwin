@@ -1,0 +1,5 @@
+Stock,Flow,Equation
+Awareness,Awareness Campaign,AW_new = AW + Awareness_Campaign_Rate
+Water Availability,Water Improvement,WA_new = WA + Water_Improvement_Rate
+Motivation,Social Influence,Motivation_new = Motivation + Social_Influence_Rate
+Toilet Usage,Behaviour Change,TU_new = TU + Behaviour_Change_Rate

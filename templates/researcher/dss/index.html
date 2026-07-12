@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Decision Support System
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <!-- FontAwesome -->
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        rel="stylesheet">
+
+    <!-- DSS CSS -->
+
+    <link rel="stylesheet"
+        href="{{ url_for('static',
+        filename='css/dss.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<!-- ===================================== -->
+<!-- Sidebar -->
+<!-- ===================================== -->
+
+<div class="sidebar">
+
+    <h2>
+
+        <i class="fa-solid fa-microchip"></i>
+
+        DSS
+
+    </h2>
+
+    <p>
+
+        Rural Sanitation Digital Twin
+
+    </p>
+
+    <hr>
+
+    <a href="#summary">
+
+        <i class="fa fa-chart-column"></i>
+
+        Village Summary
+
+    </a>
+
+    <a href="#priority">
+
+        <i class="fa fa-ranking-star"></i>
+
+        Priority Ranking
+
+    </a>
+
+    <a href="#recommendation">
+
+        <i class="fa fa-lightbulb"></i>
+
+        Recommendations
+
+    </a>
+
+    <a href="#intervention">
+
+        <i class="fa fa-person-digging"></i>
+
+        Intervention
+
+    </a>
+
+    <a href="#scenario">
+
+        <i class="fa fa-chart-line"></i>
+
+        Scenario Analysis
+
+    </a>
+
+    <a href="#cost">
+
+        <i class="fa fa-indian-rupee-sign"></i>
+
+        Cost Benefit
+
+    </a>
+
+    <a href="#alerts">
+
+        <i class="fa fa-bell"></i>
+
+        Alerts
+
+    </a>
+
+    <a href="#reports">
+
+        <i class="fa fa-file-lines"></i>
+
+        Reports
+
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+
+        <i class="fa fa-sign-out-alt"></i>
+
+        Logout
+
+    </a>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Main Page -->
+<!-- ===================================== -->
+
+<div class="main">
+
+<div class="container-fluid py-4">
+
+<!-- ===================================== -->
+<!-- Header -->
+<!-- ===================================== -->
+
+<div class="header d-flex justify-content-between align-items-center">
+
+    <div>
+
+        <h2>
+
+            Decision Support System
+
+        </h2>
+
+        <p>
+
+            Rural Sanitation Digital Twin
+
+        </p>
+
+    </div>
+
+    <div>
+
+        <i class="fa fa-user-circle fa-2x"></i>
+
+        {{ session.name }}
+
+    </div>
+
+</div>
+
+<hr>
+
+<!-- ========================================================= -->
+<!-- DSS KPI CARDS -->
+<!-- ========================================================= -->
+
+<section id="summary">
+
+<div class="container-fluid mt-4">
+
+<div class="row">
+
+    <!-- Total Households -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Total Households
+                </h6>
+
+                <h2 class="fw-bold text-primary">
+
+                    {{ village_summary.total_households }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Average Risk -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Average Risk
+                </h6>
+
+                <h2 class="fw-bold text-danger">
+
+                    {{ village_summary.average_risk }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- High Risk Families -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    High Risk Families
+                </h6>
+
+                <h2 class="fw-bold text-warning">
+
+                    {{ village_summary.high_risk }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ODF Score -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    ODF Score
+                </h6>
+
+                <h2 class="fw-bold text-success">
+
+                    {{ village_summary.odf_score }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<div class="row">
+
+    <!-- Average Health -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Average Health
+                </h6>
+
+                <h2 class="fw-bold text-success">
+
+                    {{ village_summary.average_health }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Recommendations -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Total Recommendations
+                </h6>
+
+                <h2 class="fw-bold text-primary">
+
+                    {{ recommendation|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Alerts -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Total Alerts
+                </h6>
+
+                <h2 class="fw-bold text-danger">
+
+                    {{ alerts|length }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Critical Families -->
+
+    <div class="col-lg-3 col-md-6 mb-4">
+
+        <div class="card shadow border-0">
+
+            <div class="card-body">
+
+                <h6 class="text-muted">
+                    Critical Families
+                </h6>
+
+                <h2 class="fw-bold text-dark">
+
+                    {{ village_summary.critical_families }}
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- ====================================================== -->
+<!-- PART 3 -->
+<!-- INTERACTIVE DECISION ANALYTICS -->
+<!-- ====================================================== -->
+
+<div class="container-fluid mt-4">
+
+    <h3 class="mb-4">
+
+        <i class="fa fa-chart-line"></i>
+
+        Interactive Decision Analytics
+
+    </h3>
+
+
+    <!-- ================================================ -->
+    <!-- Row 1 -->
+    <!-- ================================================ -->
+
+    <div class="row">
+
+        <!-- Priority Distribution -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    Priority Distribution
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <div style="height:300px; width:100%;">
+
+                    <canvas id="priorityChart"></canvas>
+
+                </div>
+
+            </div>
+
+            </div>
+
+        </div>
+
+        <!-- Risk Distribution -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-danger text-white">
+
+                    Risk Distribution
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="riskChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================ -->
+    <!-- Row 2 -->
+    <!-- ================================================ -->
+
+    <div class="row">
+
+        <!-- Recommendation -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-success text-white">
+
+                    Recommendation Distribution
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="recommendationChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Intervention -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-warning">
+
+                    Intervention Distribution
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="interventionChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================ -->
+    <!-- Row 3 -->
+    <!-- ================================================ -->
+
+    <div class="row">
+
+        <!-- Scenario -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-info text-white">
+
+                    Scenario Analysis
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="scenarioChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Cost Benefit -->
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    Cost Benefit Analysis
+
+                </div>
+
+                <div class="card-body">
+
+                    <canvas id="costChart"></canvas>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- PART 4 : PRIORITY RANKING -->
+<!-- ===================================================== -->
+
+<section id="priority" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h4>
+<i class="fa fa-ranking-star"></i>
+Priority Ranking
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped table-hover">
+
+<thead>
+
+<tr>
+
+<th>Rank</th>
+
+<th>Twin ID</th>
+
+<th>Risk Score</th>
+
+<th>Priority</th>
+
+<th>Recommendation</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in priority %}
+
+<tr>
+
+<td>{{ loop.index }}</td>
+
+<td>{{ row.Twin_ID }}</td>
+
+<td>{{ row.Final_Risk }}</td>
+
+<td>
+
+<span class="badge bg-danger">
+
+{{ row.Final_Priority }}
+
+</span>
+
+</td>
+
+<td>
+
+{{ row.Final_Recommendation }}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- PART 5 : RECOMMENDATIONS -->
+<!-- ===================================================== -->
+
+<section id="recommendation" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+<i class="fa fa-lightbulb"></i>
+
+Recommendations
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Twin ID</th>
+
+<th>Priority</th>
+
+<th>Recommendation</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in recommendation %}
+
+<tr>
+
+<td>{{ row.Twin_ID }}</td>
+
+<td>{{ row.Final_Priority }}</td>
+
+<td>{{ row.Final_Recommendation }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="intervention" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-warning">
+
+<h4>
+
+<i class="fa fa-person-digging"></i>
+
+Intervention Plan
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Village</th>
+
+<th>Intervention</th>
+
+<th>Budget (₹)</th>
+
+<th>Expected Impact</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in intervention %}
+
+<tr>
+
+<td>{{ row.Village }}</td>
+
+<td>{{ row.Intervention }}</td>
+
+<td>{{ row.Budget }}</td>
+
+<td>{{ row.Expected_Impact }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="scenario" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-info text-white">
+
+<h4>
+
+<i class="fa fa-chart-line"></i>
+
+Scenario Analysis
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Scenario</th>
+
+<th>Current Risk</th>
+
+<th>Future Risk</th>
+
+<th>Improvement</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in scenario %}
+
+<tr>
+
+<td>{{ row.Scenario }}</td>
+
+<td>{{ row.Current_Risk }}</td>
+
+<td>{{ row.Future_Risk }}</td>
+
+<td>{{ row.Improvement }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="cost" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-dark text-white">
+
+<h4>
+
+<i class="fa fa-indian-rupee-sign"></i>
+
+Cost Benefit Analysis
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Activity</th>
+
+<th>Cost</th>
+
+<th>Benefit</th>
+
+<th>ROI</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in cost %}
+
+<tr>
+
+<td>{{ row.Activity }}</td>
+
+<td>{{ row.Cost }}</td>
+
+<td>{{ row.Benefit }}</td>
+
+<td>{{ row.ROI }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="explanation" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-primary text-white">
+
+<h4>
+
+Explainable AI
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-hover">
+
+<thead>
+
+<tr>
+
+<th>Twin ID</th>
+
+<th>Risk</th>
+
+<th>Explanation</th>
+
+<th>Reason</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in explanation %}
+
+<tr>
+
+<td>{{ row.Twin_ID }}</td>
+
+<td>{{ row.Risk }}</td>
+
+<td>{{ row.Explanation }}</td>
+
+<td>{{ row.Reason }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="alerts" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-danger text-white">
+
+<h4>
+
+Alerts
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table">
+
+<thead>
+
+<tr>
+
+<th>Twin ID</th>
+
+<th>Alert Level</th>
+
+<th>Message</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in alerts %}
+
+<tr>
+
+<td>{{ row.Twin_ID }}</td>
+
+<td>{{ row.Alert_Level }}</td>
+
+<td>{{ row.Alert_Message }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="notifications" class="mt-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-secondary text-white">
+
+<h4>
+
+Notifications
+
+</h4>
+
+</div>
+
+<div class="card-body">
+
+<table class="table table-striped">
+
+<thead>
+
+<tr>
+
+<th>Village Officer</th>
+
+<th>Alert</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for row in notifications %}
+
+<tr>
+
+<td>{{ row.Officer }}</td>
+
+<td>{{ row.Alert }}</td>
+
+<td>{{ row.Date }}</td>
+
+<td>{{ row.Status }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- PART 12 : REPORTS -->
+<!-- ===================================================== -->
+
+<section id="reports" class="mt-5 mb-5">
+
+<div class="card shadow">
+
+<div class="card-header bg-success text-white">
+
+<h4>
+
+<i class="fa fa-file-lines"></i>
+
+Reports
+
+</h4>
+
+</div>
+
+<div class="card-body text-center">
+
+<a href="{{ url_for('download_report', filename='Village_Summary_Report.csv') }}"
+class="btn btn-primary m-2">
+
+<i class="fa fa-download"></i>
+
+Village Report
+
+</a>
+
+
+<a href="{{ url_for('download_report', filename='Priority_Households.csv') }}"
+class="btn btn-danger m-2">
+
+<i class="fa fa-download"></i>
+
+Priority Report
+
+</a>
+
+
+<a href="{{ url_for('download_report', filename='Decision_Support_Report.csv') }}"
+class="btn btn-success m-2">
+
+<i class="fa fa-download"></i>
+
+Decision Report
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+const priority_labels = {{ priority_labels | tojson }};
+const priority_values = {{ priority_values | tojson }};
+
+const risk_labels = {{ risk_labels | tojson }};
+const risk_values = {{ risk_values | tojson }};
+
+const recommendation_labels = {{ recommendation_labels | tojson }};
+const recommendation_values = {{ recommendation_values | tojson }};
+
+const intervention_labels = {{ intervention_labels | tojson }};
+const intervention_values = {{ intervention_values | tojson }};
+
+const scenario_labels = {{ scenario_labels | tojson }};
+const scenario_values = {{ scenario_values | tojson }};
+
+const cost_labels = {{ cost_labels | tojson }};
+const benefit_values = {{ benefit_values | tojson }};
+const cost_values = {{ cost_values | tojson }};
+
+</script>
+
+<script src="{{ url_for('static', filename='js/dss_dashboard.js') }}"></script>
+
+<footer class="text-center mt-5">
+
+<hr>
+
+<p>
+
+Sanitation Digital Twin DSS
+
+© 2026
+
+PMEC Berhampur
+
+</p>
+
+</footer>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
+
+

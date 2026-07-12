@@ -1,0 +1,13 @@
+Metric,Value
+Total Households,339
+Clusters,1
+Noise Points,6
+Noise Ratio (%),1.77
+Spatial Coverage (%),98.23
+Silhouette Score,
+Davies-Bouldin Index,
+Calinski-Harabasz Index,
+Largest Cluster,333
+Smallest Cluster,333
+Average Cluster Size,333.0
+Cluster Quality,Poor

@@ -1,0 +1,7 @@
+Scenario,Predicted_Probability,Improvement (%)
+Current Situation,0.52,0.0
+Improve Awareness,0.64,12.0
+Improve Water Supply,0.7,18.0
+Improve Motivation,0.62,10.0
+Awareness + Water,0.8,28.0
+Awareness + Water + Motivation,0.92,40.0

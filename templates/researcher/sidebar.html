@@ -1,0 +1,183 @@
+<div class="sidebar">
+
+    <!-- ===================================================== -->
+    <!-- PROJECT TITLE -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-header">
+
+        <h2>
+            🛰 Sanitation Digital Twin DSS
+        </h2>
+
+        <p>
+            Research Dashboard
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- ===================================================== -->
+    <!-- HOME -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>HOME</h3>
+
+        <a href="{{ url_for('researcher_dashboard') }}">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PHASE 1 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>PHASE 1 : DATA MANAGEMENT</h3>
+
+        <a href="{{ url_for('upload_dataset') }}">
+            📂 Upload Dataset
+        </a>
+
+        <a href="{{ url_for('preview_dataset') }}">
+            📄 Dataset Preview
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PHASE 2 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>PHASE 2 : DATA PROCESSING</h3>
+
+        <a href="{{ url_for('preprocessing') }}">
+            🧹 Data Preprocessing
+        </a>
+
+        <a href="{{ url_for('feature_engineering') }}">
+            ⚙ Feature Engineering
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PHASE 3 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>PHASE 3 : SPATIAL CLUSTERING</h3>
+
+        <a
+            href="{{ url_for('dbscan') }}"
+            class="{% if request.endpoint=='dbscan' %}active{% endif %}">
+
+            🌍 DBSCAN Hotspot Analysis
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PHASE 4 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>PHASE 4 : PROBABILISTIC MODEL</h3>
+
+        <a
+            href="{{ url_for('bayesian') }}"
+            class="{% if request.endpoint=='bayesian' %}active{% endif %}">
+
+            🧠 Bayesian Network
+
+        </a>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- PHASE 5 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>PHASE 5 : DIGITAL TWIN</h3>
+
+        <a
+            href="{{ url_for('digital_twin') }}"
+            class="{% if request.endpoint=='digital_twin' %}active{% endif %}">
+
+            🛰 Digital Twin
+
+        </a>
+
+    </div>
+
+<!-- ===================================================== -->
+    <!-- PHASE 6 -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+    <h3>PHASE 6 : SYSTEM DYNAMICS</h3>
+
+    <a
+        href="{{ url_for('system_dynamics') }}"
+        class="{% if request.endpoint=='system_dynamics' %}active{% endif %}">
+
+        📈 System Dynamics
+
+    </a>
+
+    </div>
+
+
+
+
+
+    <!-- ===================================================== -->
+    <!-- GIS -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <h3>VISUALIZATION</h3>
+
+        <a href="{{ url_for('digital_twin') }}">
+        <i class="fa fa-chart-line"></i>
+        📊DSS Dashboard
+        </a>
+
+    </div>
+
+
+    
+    <!-- ===================================================== -->
+    <!-- LOGOUT -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar-section">
+
+        <a href="{{ url_for('logout') }}">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</div>

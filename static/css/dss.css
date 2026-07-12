@@ -1,0 +1,307 @@
+/* ==========================================================
+   DSS DASHBOARD CSS
+   ========================================================== */
+
+body{
+    margin:0;
+    padding:0;
+    background:#f4f7fb;
+    font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+/* ==========================================================
+   SIDEBAR
+   ========================================================== */
+
+.sidebar{
+
+    position:fixed;
+
+    width:250px;
+
+    height:100vh;
+
+    background:#0b3d91;
+
+    color:white;
+
+    padding:25px;
+
+    overflow-y:auto;
+
+}
+
+.sidebar h2{
+
+    font-weight:700;
+
+    margin-bottom:5px;
+
+}
+
+.sidebar p{
+
+    font-size:14px;
+
+    color:#d9e6ff;
+
+}
+
+.sidebar hr{
+
+    border:1px solid rgba(255,255,255,.25);
+
+}
+
+.sidebar a{
+
+    display:block;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px;
+
+    margin-bottom:8px;
+
+    border-radius:8px;
+
+    transition:.3s;
+
+}
+
+.sidebar a:hover{
+
+    background:#184fa7;
+
+    padding-left:18px;
+
+}
+
+/* ==========================================================
+   MAIN CONTENT
+   ========================================================== */
+
+.main{
+
+    margin-left:260px;
+
+    padding:25px;
+
+}
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+
+.header{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:12px;
+
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+
+}
+
+.header h2{
+
+    margin:0;
+
+    font-weight:700;
+
+}
+
+.header p{
+
+    color:#666;
+
+}
+
+/* ==========================================================
+   KPI CARDS
+   ========================================================== */
+
+.card{
+
+    border:none;
+
+    border-radius:15px;
+
+}
+
+.card-body{
+
+    text-align:center;
+
+}
+
+.card-body h2{
+
+    font-size:34px;
+
+    font-weight:bold;
+
+}
+
+/* ==========================================================
+   SECTION TITLES
+   ========================================================== */
+
+section{
+
+    scroll-margin-top:70px;
+
+}
+
+.card-header{
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+/* ==========================================================
+   TABLES
+   ========================================================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table th{
+
+    background:#f5f7fa;
+
+}
+
+.table-hover tbody tr:hover{
+
+    background:#eef5ff;
+
+}
+
+/* ==========================================================
+   BUTTONS
+   ========================================================== */
+
+.btn{
+
+    border-radius:8px;
+
+}
+
+/* ==========================================================
+   CHARTS
+   ========================================================== */
+
+canvas{
+
+    width:100%!important;
+
+    height:350px!important;
+
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+footer{
+
+    color:#777;
+
+    margin-top:60px;
+
+    text-align:center;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+   ========================================================== */
+
+@media(max-width:992px){
+
+.sidebar{
+
+    position:relative;
+
+    width:100%;
+
+    height:auto;
+
+}
+
+.main{
+
+    margin-left:0;
+
+}
+
+}
+
+
+.map-container{
+
+    width:100%;
+
+    height:420px;
+
+    overflow:hidden;
+
+    border-radius:10px;
+
+}
+
+.map-container iframe{
+
+    width:100%;
+
+    height:100%;
+
+    border:none;
+
+}
+
+.card{
+
+    border-radius:12px;
+
+}
+
+.card-body{
+
+    padding:20px;
+
+}
+
+canvas{
+
+    max-height:280px;
+
+}
+
+.chart-container{
+
+    position: relative;
+
+    width: 100%;
+
+    height: 320px;
+
+}
+
+.chart-container canvas{
+
+    width: 100% !important;
+
+    height: 100% !important;
+
+}

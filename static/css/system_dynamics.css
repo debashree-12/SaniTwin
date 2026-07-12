@@ -1,0 +1,1103 @@
+/* ===========================================================
+DIGITAL TWIN SYSTEM DYNAMICS DASHBOARD
+=========================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:"Poppins",sans-serif;
+
+    background:#edf2f7;
+
+    color:#1f2937;
+
+    overflow-x:hidden;
+
+}
+
+a{
+    text-decoration:none;
+}
+
+img{
+    max-width:100%;
+}
+
+/* ===========================================================
+MAIN CONTENT
+=========================================================== */
+
+.main-content{
+
+    margin-left:0;
+
+    width:100%;
+
+    padding:30px 40px;
+
+}
+
+/* ===========================================================
+HEADER
+=========================================================== */
+
+.dashboard-header{
+
+    background:linear-gradient(135deg,#0f766e,#2563eb);
+
+    color:white;
+
+    border-radius:18px;
+
+    padding:35px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-header h1{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.dashboard-header p{
+
+    opacity:.9;
+
+    margin-top:8px;
+
+}
+
+.header-right{
+
+    text-align:right;
+
+}
+/* ===========================================================
+KPI CARDS
+=========================================================== */
+
+.kpi-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:28px;
+
+    text-align:center;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:.35s;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.08);
+
+}
+
+.kpi-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+
+}
+
+.kpi-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:6px;
+
+    background:linear-gradient(90deg,#2563eb,#0f766e);
+
+}
+
+.kpi-card i{
+
+    font-size:45px;
+
+    color:#2563eb;
+
+    margin-bottom:15px;
+
+}
+
+.kpi-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#1e3a8a;
+
+}
+
+.kpi-card p{
+
+    color:#6b7280;
+
+    font-weight:500;
+
+}
+/* ===========================================================
+SECTION TITLE
+=========================================================== */
+
+.section-title{
+
+    margin-top:45px;
+
+    margin-bottom:25px;
+
+}
+
+.section-title h3{
+
+    font-size:30px;
+
+    font-weight:700;
+
+    color:#1e3a8a;
+
+    letter-spacing:.5px;
+
+}
+
+.section-title p{
+
+    color:#6b7280;
+
+    margin-top:6px;
+
+}
+
+.section-title hr{
+
+    width:120px;
+
+    height:5px;
+
+    background:#2563eb;
+
+    border:none;
+
+    border-radius:10px;
+
+    opacity:1;
+
+}
+/* ===========================================================
+COMMON CARD DESIGN
+=========================================================== */
+
+.card{
+
+    border:none;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    background:white;
+
+    box-shadow:0 10px 22px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.15);
+
+}
+
+.card-header{
+
+    background:linear-gradient(135deg,#2563eb,#0f766e);
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:700;
+
+    padding:18px 25px;
+
+}
+
+.card-body{
+
+    padding:30px;
+
+}
+
+/* ===========================================================
+TABLE DESIGN
+=========================================================== */
+
+.table{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.table th{
+
+    font-size:15px;
+
+    font-weight:600;
+
+    padding:14px;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+    padding:12px;
+
+}
+
+.table tbody tr{
+
+    transition:.3s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#edf7ff;
+
+}
+
+.table-striped tbody tr:nth-child(even){
+
+    background:#f8fbff;
+
+}
+/* ===========================================================
+BADGES
+=========================================================== */
+
+.badge{
+
+    padding:10px 18px;
+
+    border-radius:25px;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    letter-spacing:.3px;
+
+}
+
+.bg-success{
+
+    background:#16a34a !important;
+
+}
+
+.bg-warning{
+
+    background:#f59e0b !important;
+
+}
+
+.bg-danger{
+
+    background:#dc2626 !important;
+
+}
+
+.bg-primary{
+
+    background:#2563eb !important;
+
+}
+
+/* ===========================================================
+BUTTONS
+=========================================================== */
+
+.btn{
+
+    border-radius:10px;
+
+    padding:10px 22px;
+
+    font-weight:600;
+
+    transition:.3s;
+
+}
+
+.btn-primary{
+
+    background:#2563eb;
+
+    border:none;
+
+}
+
+.btn-primary:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+
+}
+
+.btn-success{
+
+    background:#16a34a;
+
+    border:none;
+
+}
+
+.btn-success:hover{
+
+    background:#15803d;
+
+}
+
+.btn-danger{
+
+    border:none;
+
+}
+
+/* ===========================================================
+INFORMATION BOX
+=========================================================== */
+
+.info-box{
+
+    background:white;
+
+    border-left:6px solid #2563eb;
+
+    border-radius:15px;
+
+    padding:22px;
+
+    margin-top:25px;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+}
+
+.info-box h4{
+
+    color:#1e3a8a;
+
+    font-weight:700;
+
+    margin-bottom:12px;
+
+}
+
+.info-box p{
+
+    color:#374151;
+
+    line-height:1.8;
+
+}
+
+.info-box ul{
+
+    margin-left:20px;
+
+}
+
+.info-box li{
+
+    padding:6px 0;
+
+}
+
+/* ===========================================================
+CHART CARDS
+=========================================================== */
+
+.chart-card{
+
+    background:#ffffff;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:30px;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.chart-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.16);
+
+}
+
+.chart-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:5px;
+
+    background:linear-gradient(90deg,#2563eb,#0f766e);
+
+}
+
+.chart-card h4{
+
+    font-size:22px;
+
+    font-weight:700;
+
+    color:#1e3a8a;
+
+    margin-bottom:25px;
+
+    text-align:center;
+
+}
+/* ===========================================================
+CHART CANVAS
+=========================================================== */
+
+canvas{
+
+    width:100% !important;
+
+    max-height:420px;
+
+}
+/* ===========================================================
+PERFORMANCE CARDS
+=========================================================== */
+
+.performance-card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    box-shadow:0 12px 25px rgba(0,0,0,.08);
+
+    transition:.35s;
+
+    border-left:6px solid #2563eb;
+
+}
+
+.performance-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 18px 35px rgba(0,0,0,.16);
+
+}
+
+.performance-card h2{
+
+    font-size:34px;
+
+    color:#2563eb;
+
+    font-weight:700;
+
+}
+
+.performance-card h5{
+
+    color:#1e3a8a;
+
+    margin-bottom:15px;
+
+    font-weight:600;
+
+}
+
+.performance-card p{
+
+    color:#6b7280;
+
+    font-weight:500;
+
+}
+/* ===========================================================
+PERFORMANCE SUMMARY
+=========================================================== */
+
+.performance-summary{
+
+    background:#ffffff;
+
+    border-radius:18px;
+
+    padding:28px;
+
+    border-left:6px solid #0f766e;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.performance-summary h4{
+
+    font-size:24px;
+
+    color:#1e3a8a;
+
+    font-weight:700;
+
+    margin-bottom:18px;
+
+}
+
+.performance-summary ul{
+
+    margin-left:20px;
+
+}
+
+.performance-summary li{
+
+    margin-bottom:12px;
+
+    color:#374151;
+
+    line-height:1.7;
+
+}
+
+/* ===========================================================
+ALERT BOX
+=========================================================== */
+
+.alert-primary{
+
+    background:white;
+
+    border:none;
+
+    border-left:6px solid #2563eb;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.08);
+
+    padding:25px;
+
+}
+
+.alert-primary h4{
+
+    color:#1e3a8a;
+
+    font-weight:700;
+
+}
+
+.alert-primary hr{
+
+    border-top:2px solid #2563eb;
+
+}
+
+.alert-primary ul{
+
+    margin-left:20px;
+
+}
+
+.alert-primary li{
+
+    padding:7px 0;
+
+    color:#374151;
+
+}
+
+/* ===========================================================
+FOOTER
+=========================================================== */
+
+.dashboard-footer{
+
+    margin-top:50px;
+
+    text-align:center;
+
+    padding:20px;
+
+    color:#6b7280;
+
+    font-size:15px;
+
+}
+
+/* ===========================================================
+FADE ANIMATION
+=========================================================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(30px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.dashboard-header,
+
+.kpi-card,
+
+.card,
+
+.chart-card,
+
+.performance-card{
+
+    animation:fadeIn .8s ease;
+
+}
+
+/* ===========================================================
+SCROLLBAR
+=========================================================== */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#edf2f7;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2563eb;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* ===========================================================
+RESPONSIVE
+=========================================================== */
+
+@media(max-width:1200px){
+
+.main-content{
+
+    margin-left:240px;
+
+}
+
+}
+
+@media(max-width:992px){
+
+.main-content{
+
+    width:100%;
+
+    margin-left:0;
+
+    padding:20px;
+
+}
+
+}
+
+.dashboard-header{
+
+    flex-direction:column;
+
+    text-align:center;
+
+}
+
+.header-right{
+
+    margin-top:20px;
+
+    text-align:center;
+
+}
+
+.dashboard-header h1{
+
+    font-size:28px;
+
+}
+
+.kpi-card{
+
+    margin-bottom:20px;
+
+}
+
+
+@media(max-width:768px){
+
+.dashboard-header{
+
+    padding:25px;
+
+}
+
+.chart-card{
+
+    padding:18px;
+
+}
+
+.card-body{
+
+    padding:20px;
+
+}
+
+.performance-card{
+
+    padding:20px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.dashboard-header h1{
+
+    font-size:24px;
+
+}
+
+.section-title h3{
+
+    font-size:24px;
+
+}
+
+.kpi-card h2{
+
+    font-size:28px;
+
+}
+
+}
+
+/* ===========================================================
+PHASE 6.4 - 6.8 + BN SD INTEGRATION
+=========================================================== */
+
+/* Gradient Headers */
+
+.card-header h3,
+.card-header h4{
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+/* Phase Cards */
+
+.card.shadow-lg{
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:40px;
+}
+
+/* BN + SD Images */
+
+.chart-card img{
+
+    width:100%;
+
+    border-radius:15px;
+
+    transition:.35s;
+
+    border:1px solid #e5e7eb;
+
+}
+
+.chart-card img:hover{
+
+    transform:scale(1.02);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.15);
+
+}
+
+/* Large Images */
+
+.chart-card img.img-fluid{
+
+    max-height:520px;
+
+    object-fit:contain;
+
+}
+
+/* KPI Number */
+
+.kpi-card h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+/* Phase Tables */
+
+.table-hover tbody tr:hover{
+
+    background:#eef7ff;
+
+}
+
+.table-dark{
+
+    background:#1e3a8a !important;
+
+}
+
+/* Recommendation Badges */
+
+.badge{
+
+    font-size:12px;
+
+    padding:8px 14px;
+
+}
+
+/* Alert Boxes */
+
+.alert{
+
+    border:none;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+
+}
+
+.alert h4,
+
+.alert h5{
+
+    font-weight:700;
+
+}
+
+.alert ul{
+
+    margin-left:20px;
+
+}
+
+.alert li{
+
+    margin-bottom:8px;
+
+}
+
+/* Chart Containers */
+
+canvas{
+
+    width:100% !important;
+
+    height:350px !important;
+
+}
+
+/* BN SD Section */
+
+.container-fluid h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+}
+
+.container-fluid p{
+
+    font-size:16px;
+
+    color:#6b7280;
+
+}
+
+/* Decision Table */
+
+.table-striped tbody tr:nth-child(odd){
+
+    background:#fafcff;
+
+}
+
+/* Performance Cards */
+
+.performance-card{
+
+    min-height:160px;
+
+}
+
+/* Responsive */
+
+@media(max-width:992px){
+
+.chart-card{
+
+    margin-bottom:25px;
+
+}
+
+.chart-card img{
+
+    max-height:350px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+canvas{
+
+    height:280px !important;
+
+}
+
+.container-fluid h2{
+
+    font-size:28px;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.kpi-card{
+
+    margin-bottom:20px;
+
+}
+
+.chart-card{
+
+    padding:18px;
+
+}
+
+.chart-card img{
+
+    max-height:250px;
+
+}
+
+}

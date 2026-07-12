@@ -1,0 +1,9 @@
+Metric,Value
+Number of Clusters,10
+Noise Points,25
+Noise Ratio (%),7.37
+Silhouette Score,-0.2066
+Desired Silhouette,> 0.60
+Desired Noise Ratio,< 10%
+Silhouette Status,Not Achieved
+Noise Status,Achieved

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sanitation DSS Login</title>
+
+<style>
+
+body{
+
+background:#f4f7fa;
+
+font-family:Arial, Helvetica, sans-serif;
+
+}
+
+.container{
+
+width:420px;
+
+margin:auto;
+
+margin-top:80px;
+
+background:white;
+
+padding:30px;
+
+border-radius:10px;
+
+box-shadow:0px 0px 10px gray;
+
+}
+
+h1{
+
+text-align:center;
+
+color:#005b96;
+
+}
+
+input{
+
+width:100%;
+
+padding:12px;
+
+margin-top:10px;
+
+margin-bottom:20px;
+
+}
+
+button{
+
+width:100%;
+
+padding:12px;
+
+background:#007bff;
+
+color:white;
+
+border:none;
+
+font-size:18px;
+
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#0056b3;
+
+}
+
+.message{
+
+color:red;
+
+text-align:center;
+
+font-weight:bold;
+
+margin-bottom:15px;
+
+}
+
+a{
+
+text-decoration:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Login</h1>
+
+{% with messages=get_flashed_messages() %}
+
+{% if messages %}
+
+<div class="message">
+
+{{messages[0]}}
+
+</div>
+
+{% endif %}
+
+{% endwith %}
+
+<form method="POST">
+
+<label>Email</label>
+
+<input
+type="email"
+name="email"
+required>
+
+<label>Password</label>
+
+<input
+type="password"
+name="password"
+required>
+
+<button type="submit">
+
+Login
+
+</button>
+
+</form>
+
+<br>
+
+<center>
+
+Don't have an account?
+
+<br><br>
+
+<a href="/register">
+
+Register Here
+
+</a>
+
+</center>
+
+</div>
+
+</body>
+
+</html>

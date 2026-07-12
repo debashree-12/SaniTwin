@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Register | Rural Sanitation Digital Twin DSS</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+font-family:"Segoe UI",sans-serif;
+
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:40px;
+
+}
+
+.register-card{
+
+width:700px;
+background:#fff;
+
+border-radius:20px;
+
+padding:35px;
+
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+}
+
+.logo{
+
+font-size:65px;
+color:#0d6efd;
+margin-bottom:10px;
+
+}
+
+.title{
+
+font-size:32px;
+font-weight:700;
+color:#0d6efd;
+
+}
+
+.subtitle{
+
+font-size:22px;
+font-weight:600;
+
+margin-bottom:10px;
+
+}
+
+.form-control,
+.form-select{
+
+height:50px;
+
+border-radius:10px;
+
+}
+
+.section-title{
+
+font-size:22px;
+
+font-weight:700;
+
+margin-top:20px;
+
+margin-bottom:15px;
+
+color:#0d6efd;
+
+}
+
+.btn-register{
+
+height:55px;
+
+font-size:18px;
+
+font-weight:600;
+
+border-radius:10px;
+
+}
+
+.message{
+
+background:#d1f7dc;
+
+color:#0b7a27;
+
+padding:12px;
+
+border-radius:8px;
+
+margin-bottom:20px;
+
+text-align:center;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.footer{
+
+margin-top:20px;
+
+text-align:center;
+
+}
+
+.footer a{
+
+text-decoration:none;
+
+font-weight:600;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="register-card">
+
+<div class="text-center">
+
+<i class="fa-solid fa-user-plus logo"></i>
+
+<div class="title">
+
+Sanitation Digital Twin DSS
+
+</div>
+
+<div class="subtitle">
+
+User Registration
+
+</div>
+
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+<div class="message">
+
+{{ messages[0] }}
+
+</div>
+
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+<i class="fa-solid fa-user"></i>
+
+Full Name
+
+</label>
+
+<input
+type="text"
+name="full_name"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+<i class="fa-solid fa-envelope"></i>
+
+Email
+
+</label>
+
+<input
+type="email"
+name="email"
+class="form-control"
+required>
+
+</div>
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+<i class="fa-solid fa-lock"></i>
+
+Password
+
+</label>
+
+<input
+type="password"
+name="password"
+class="form-control"
+required>
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<label class="form-label">
+
+<i class="fa-solid fa-user-tag"></i>
+
+Select Role
+
+</label>
+
+<select
+name="role"
+id="role"
+class="form-select"
+onchange="changeRole()">
+
+<option value="Researcher">
+
+Researcher
+
+</option>
+
+<option value="Panchayat">
+
+Panchayat
+
+</option>
+
+</select>
+
+</div>
+
+</div>
+
+<!-- =============================== -->
+<!-- Researcher -->
+<!-- =============================== -->
+
+<div id="researcher">
+
+<div class="section-title">
+
+<i class="fa-solid fa-flask"></i>
+
+Researcher Details
+
+</div>
+
+<div class="row">
+
+<div class="col-md-4 mb-3">
+
+<input
+type="text"
+name="department"
+class="form-control"
+placeholder="Department">
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<input
+type="text"
+name="designation"
+class="form-control"
+placeholder="Designation">
+
+</div>
+
+<div class="col-md-4 mb-3">
+
+<input
+type="text"
+name="institute"
+class="form-control"
+placeholder="Institute">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- =============================== -->
+<!-- Panchayat -->
+<!-- =============================== -->
+
+<div id="panchayat" class="hidden">
+
+<div class="section-title">
+
+<i class="fa-solid fa-building"></i>
+
+Panchayat Details
+
+</div>
+
+<div class="row">
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+name="village"
+class="form-control"
+placeholder="Village Name">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+name="district"
+class="form-control"
+placeholder="District">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+name="state"
+class="form-control"
+placeholder="State">
+
+</div>
+
+<div class="col-md-6 mb-3">
+
+<input
+type="text"
+name="phone"
+class="form-control"
+placeholder="Phone Number">
+
+</div>
+
+</div>
+
+</div>
+
+<div class="mt-4">
+
+<button
+type="submit"
+class="btn btn-primary btn-register w-100">
+
+<i class="fa-solid fa-user-check"></i>
+
+Register
+
+</button>
+
+</div>
+
+</form>
+
+<div class="footer">
+
+Already have an account?
+
+<a href="{{ url_for('login') }}">
+
+Login
+
+</a>
+
+</div>
+
+<hr>
+
+<div class="text-center text-muted">
+
+© 2026
+
+<br>
+
+Decision Support System for Rural Sanitation Digital Twin
+
+</div>
+
+</div>
+
+<script>
+
+function changeRole(){
+
+let role=document.getElementById("role").value;
+
+if(role==="Researcher"){
+
+document.getElementById("researcher").style.display="block";
+
+document.getElementById("panchayat").style.display="none";
+
+}
+
+else{
+
+document.getElementById("researcher").style.display="none";
+
+document.getElementById("panchayat").style.display="block";
+
+}
+
+}
+
+changeRole();
+
+</script>
+
+</body>
+
+</html>
